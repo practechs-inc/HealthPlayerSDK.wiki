@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="phr-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="phr.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="phr-インポート-api">PHR インポート API</h2>
+<p>HP Server 以外の PHR (Personal Health Record) サービスのデータをインポート する機能です。 Fitbit や Jawbone といった、PHR を蓄積しているサービスから、ヘルスケアデータ をインポートすることができます。</p>
+<h3 id="post-v1phrimportfqdn"><a name="post_v1_phr_import_fqdn">POST /v1/phr/import/{{fqdn}}</a></h3>
+<h4 id="解説">[解説]</h4>
+<p>外部のヘルスケアデータをインポートします。 URI の <a href="type.html#fqdn">{{fqdn}}</a> には、インポートする外部サービスのドメイン名を指定します。</p>
+<p>この API を使用すると、デフォルトで自動インポートを設定します。 パラメータに “term”を指定すると、自動インポート設定と同時に即時インポートを行います。</p>
+<p>“term” には、“day”, “week”, “month” が指定できます。 未指定の場合は即時インポートを行いません。</p>
+<p>“kind” には、“dailyWalkSteps”, “calorieConsumption”, “weight” , “bodyFatPercentage” が指定できます。 Jawbone は “dailyWalkSteps”、“calorieConsumption” のみです。</p>
+<p>既に連携済みの場合、同じ HEALTHPLAYER ユーザの場合はエラーは返りませんが、 別の HEALTHPLAYER ユーザで連携した場合 409が返ります。(Fitbitのみ)</p>
+<p>Fitbitに限り、リクエストデータに“keep_import”:0を加えると、Fitbitから通知されるのを解除することができます。 ただし通知のみの解除なので、Fitbit承認済アプリケーションにはHEALTH PLAYERのエントリが残っており、token等も削除されません。</p>
+<h4 id="クエリパラメタ">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;kinds&quot;:  [ <a href="type.html#str">{{str}}</a>, .. ],            # インポートするヘルスケアデータ種別
+  &quot;term&quot;:   <a href="type.html#str">{{str}}</a>,                    # インポートするデータの期間
+  &quot;oauth_userid&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth ユーザ ID
+  &quot;oauth_token&quot;:  <a href="type.html#str">{{str}}</a>,              # OAuth トークン
+  &quot;oauth_token_secret&quot;: <a href="type.html#str">{{str}}</a>         # OAuth 秘密トークン
+  &quot;keep_import&quot;: <a href="type.html#bool">{{bool}}</a>               # 通知の解除(省略可、Fitbitのみ)
+}</code></pre>
+<h4 id="レスポンスデータ">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;domain&quot;: <a href="type.html#fqdn">{{fqdn}}</a>,                   # 外部サービスのドメイン名
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;kinds&quot;:  [ <a href="type.html#kind">{{kind}}</a>, .. ],           # インポートしたヘルスケアデータ種別
+  &quot;term&quot;: <a href="type.html#str">{{str}}</a>,                      # 期間
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>                      # インポートしたデータ件数
+}</code></pre>
+<h4 id="ステータスコード">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>204 : No Content (通知解除に成功した/Fitbitのみ)</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found (tokenとsubscription idの組み合わせが見つからない等の理由で通知解除に失敗した/Fitbitのみ)</li>
+<li>409 : Already Coordinated with Another User (別の HEALTHPLAYER ユーザで連携した/Fitbitのみ)</li>
+</ul>
+<h4 id="その他fitbitのsubscriptionidについて">[その他(Fitbitの「subscriptionid」について)]</h4>
+<p>Fitbitの場合、https://api.fitbit.com/1/user/-/apiSubscriptions/「subscriptionid」.jsonへリクエストが行われる。 今後、新規で subscribe する際には、「HEALTHPLAYER userid」+ phr_idを 「subscription id」 として使用するが、「subscription id」についてこれまで次のような推移があった。</p>
+<ul>
+<li>HP userid (tag:server/deploy/20150206-01 あたりにSubscribeされたパターン)</li>
+<li>phr_userid (tag:server/deploy/20150206-01 以降?～2015年までにSubscribeされたパターン)</li>
+<li>HP userid + phr_userid (2016年よりこの形式になった)</li>
+</ul>
+<p>どのパターンでsubscribe/unsubscribeされても対応できるよう、内部的には上記3パターンで成功するまでリクエストするようになっている。</p>
+</body>
+</noframes>
+</frameset>
+</html>

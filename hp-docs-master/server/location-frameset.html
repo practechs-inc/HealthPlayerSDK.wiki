@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="location-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="location.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="ユーザ移動情報参照-api">ユーザ移動情報参照 API</h2>
+<p>ユーザの移動情報を参照する機能です。 ある期間 (7日間、30日間または 90日間) における、ユーザの移動地域と歩数 を参照することができます。</p>
+<h3 id="get-v1location"><a name="get_v1_location">GET /v1/location</a></h3>
+<h4 id="解説">[解説]</h4>
+<h4 id="クエリパラメタ">[クエリパラメタ]</h4>
+<pre><code>term={7day|30day|90day}                 # 期間 (7日、30日、90日間)
+                                        # デフォルトは &quot;90day&quot;</code></pre>
+<h4 id="リクエストデータ">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;class&quot;: <a href="type.html#class">{{class}}</a>,                   # クラス
+  &quot;kind&quot;: <a href="type.html#kind">{{kind}}</a>,                     # 種別 [省略可]
+  &quot;category&quot;: <a href="type.html#category">{{category}}</a>,             # カテゴリ [省略可]
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返すエントリ件数
+  &quot;entries&quot;:                            # 移動情報エントリ
+  [
+    {
+      &quot;op&quot;: {C|U|D},                    # &quot;C&quot;: 登録、&quot;U&quot;: 更新、&quot;D&quot;: 削除
+      &quot;rid&quot;: <a href="type.html#oid">{{oid}}</a>,                   # 移動情報の OID
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時
+    },
+    ....                                # エントリ件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+</ul>
+</body>
+</noframes>
+</frameset>
+</html>

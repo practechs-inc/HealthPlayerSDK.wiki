@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="update-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="update.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="更新情報-api">更新情報 API</h2>
+<p>ユーザのヘルスケアデータ、および食事データに関する更新履歴を参照する機能です。 現在、HP Server で参照可能な更新履歴は、ヘルスケアデータ、ブログ、イメージ の3種類で、作成、更新、削除のいずれかの操作がいつ行われたかを確認すること ができます。</p>
+<h3 id="get-v1last"><a name="get_v1_last">GET /v1/last</a></h3>
+<h4 id="解説">[解説]</h4>
+<p>ユーザのヘルスケアデータ全般の更新履歴を取得します。</p>
+<h4 id="クエリパラメタ">[クエリパラメタ]</h4>
+<pre><code>since=<a href="type.html#datetime">{{datetime}}</a>                      # 取得する履歴の開始日時
+                                        # (省略時は全期間)</code></pre>
+<h4 id="リクエストデータ">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;until&quot;: <a href="type.html#datetime">{{datetime}}</a>,                # 履歴の最新日時
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す更新履歴件数
+  &quot;entries&quot;:                            # 更新履歴エントリ
+  [
+    {
+      &quot;class&quot;: <a href="type.html#class">{{class}}</a>,               # データクラス
+      &quot;kind&quot;: <a href="type.html#kind">{{kind}}</a>,                 # 種別 [省略可]
+      &quot;category&quot;: <a href="type.html#category">{{category}}</a>,         # カテゴリ [省略可]
+      &quot;device&quot;: <a href="type.html#devid">{{devid}}</a>,              # ヘルスケアデバイス [省略可]
+      &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                 # 更新件数 [省略可]
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時 [省略可]
+    },
+    ....                                # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-v1lastclass"><a name="get_v1_last_class">GET /v1/last/{{class}}</a></h3>
+<h4 id="解説-1">[解説]</h4>
+<p>ユーザのヘルスケアデータのうち、特定のデータクラス (ユーザ情報、 ヘルスケアデータ、ブログデータ、イメージデータ、…) に関する更新履歴 を取得します。 URI の <a href="type.html#class">{{class}}</a> には、そのクラスを指定します。</p>
+<h4 id="クエリパラメタ-1">[クエリパラメタ]</h4>
+<pre><code>since=<a href="type.html#datetime">{{datetime}}</a>                      # 取得する履歴の開始日時
+                                        # (省略時は全期間)</code></pre>
+<h4 id="リクエストデータ-1">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-1">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;until&quot;: <a href="type.html#datetime">{{datetime}}</a>,                # 履歴の最終日時
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す更新履歴件数
+  &quot;entries&quot;:                            # 更新履歴エントリ
+  [
+    {
+      &quot;class&quot;: <a href="type.html#class">{{class}}</a>,               # データクラス
+      &quot;kind&quot;: <a href="type.html#kind">{{kind}}</a>,                 # 種別 [省略可]
+      &quot;category&quot;: <a href="type.html#category">{{category}}</a>,         # カテゴリ [省略可]
+      &quot;device&quot;: <a href="type.html#devid">{{devid}}</a>,              # デバイス [省略可]
+      &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                 # 更新件数 [省略可]
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時 [省略可]
+    },
+    ....                                # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード-1">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-v1histdatakind"><a name="get_v1_hist_data_kind">GET /v1/hist/data/{{kind}}</a></h3>
+<h4 id="解説-2">[解説]</h4>
+<p>特定のヘルスケアデータ種別に関する、更新履歴を取得します。 URI の <a href="type.html#kind">{{kind}}</a> には、ヘルスケアデータ種別を指定します。</p>
+<h4 id="クエリパラメタ-2">[クエリパラメタ]</h4>
+<pre><code>since=<a href="type.html#datetime">{{datetime}}</a>                      # 取得する履歴の開始日時
+                                        # (省略時は全期間)</code></pre>
+<h4 id="リクエストデータ-2">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-2">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;class&quot;: <a href="type.html#class">{{class}}</a>                    # データクラス
+  &quot;kind&quot;: <a href="type.html#kind">{{kind}}</a>,                     # データ種別
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す更新履歴の件数
+  &quot;entries&quot;:                            # 更新履歴エントリ
+  [
+    {
+      &quot;op&quot;: {C|U|D},                    # &quot;C&quot;: 登録、&quot;U&quot;: 更新、&quot;D&quot;: 削除
+      &quot;rid&quot;: <a href="type.html#oid">{{oid}}</a>,                   # オブジェクト ID
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時
+    },
+    ....                                # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード-2">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-v1histblogcategory"><a name="get_v1_hist_blog_category">GET /v1/hist/blog/{{category}}</a></h3>
+<h4 id="解説-3">[解説]</h4>
+<p>ブログデータに関する、更新履歴を取得します。 URI の <a href="type.html#category">{{category}}</a> には、ブログデータのカテゴリを指定します。</p>
+<h4 id="クエリパラメタ-3">[クエリパラメタ]</h4>
+<pre><code>since=<a href="type.html#datetime">{{datetime}}</a></code></pre>
+<h4 id="リクエストデータ-3">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-3">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;class&quot;: <a href="type.html#class">{{class}}</a>                    # データクラス
+  &quot;category&quot;: <a href="type.html#category">{{category}}</a>,             # カテゴリ
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す更新履歴の件数
+  &quot;entries&quot;:                            # 更新履歴エントリ
+  [
+    {
+      &quot;op&quot;: {C|U|D},                    # &quot;C&quot;: 登録、&quot;U&quot;: 更新、&quot;D&quot;: 削除
+      &quot;rid&quot;: <a href="type.html#oid">{{oid}}</a>,                   # オブジェクト ID
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時
+    },
+    ....                                # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード-3">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-v1histimagecategory"><a name="get_v1_hist_image_category">GET /v1/hist/image/{{category}}</a></h3>
+<h4 id="解説-4">[解説]</h4>
+<p>ブログのイメージデータに関する、更新履歴を取得します。 URI の <a href="type.html#category">{{category}}</a> には、イメージデータのカテゴリを指定します。</p>
+<h4 id="クエリパラメタ-4">[クエリパラメタ]</h4>
+<pre><code>since=<a href="type.html#datetime">{{datetime}}</a></code></pre>
+<h4 id="リクエストデータ-4">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-4">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;class&quot;: <a href="type.html#class">{{class}}</a>                    # データクラス
+  &quot;category&quot;: <a href="type.html#category">{{category}}</a>,             # カテゴリ
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す更新履歴の件数
+  &quot;entries&quot;:                            # 更新履歴エントリ
+  [
+    {
+      &quot;op&quot;: {C|U|D},                    # &quot;C&quot;: 登録、&quot;U&quot;: 更新、&quot;D&quot;: 削除
+      &quot;rid&quot;: <a href="type.html#oid">{{oid}}</a>,                   # オブジェクト ID
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 更新日時
+    },
+    ....                                # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード-4">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+</body>
+</noframes>
+</frameset>
+</html>

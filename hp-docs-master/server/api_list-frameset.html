@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="api_list-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="api_list.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="api-一覧">API 一覧</h2>
+<h3 id="ユーザ管理-api">ユーザ管理 API</h3>
+<ul>
+<li><a href="auth.html#post_v1_auth_regist">POST /v1/auth/regist</a></li>
+<li><a href="auth.html#post_v1_auth_migrate">POST /v1/auth/migrate</a></li>
+<li><a href="auth.html#post_v1_auth_unregist">POST /v1/auth/unregist</a></li>
+<li><a href="auth.html#post_v1_auth_login">POST /v1/auth/login</a></li>
+<li><a href="auth.html#get_v1_auth_logout">GET /v1/auth/logout</a></li>
+<li><a href="auth.html#post_v1_auth_permit">POST /v1/auth/permit</a></li>
+<li><a href="auth.html#post_v1_auth_revoke">POST /v1/auth/revoke</a></li>
+<li><a href="auth.html#post_v1_auth_info">POST /v1/auth/info</a></li>
+<li><a href="auth.html#get_v1_auth_status">GET /v1/auth/status</a></li>
+<li><a href="auth.html#post_v1_token_request">POST /v1/token/request</a></li>
+<li><a href="auth.html#post_v1_token_access">POST /v1/token/access</a></li>
+<li><a href="auth.html#get_oauth_list">GET /oauth/list</a></li>
+<li><a href="auth.html#get_oauth_login_fqdn">GET /oauth/login/<a href="type.html#fqdn">{{fqdn}}</a></a></li>
+<li><a href="auth.html#get_oauth_create">GET /oauth/create</a></li>
+<li><a href="auth.html#post_v1_ssl_login">POST /v1/ssl/login</a></li>
+</ul>
+<h3 id="ユーザ情報管理-api">ユーザ情報管理 API</h3>
+<ul>
+<li><a href="user.html#get_v1_user">GET /v1/user</a></li>
+<li><a href="user.html#get_v1_user_profile">GET /v1/user/profile</a></li>
+<li><a href="user.html#get_v1_user_target">GET /v1/user/target</a></li>
+<li><a href="user.html#put_v1_user">PUT /v1/user</a></li>
+<li><a href="user.html#put_v1_user_profile">PUT /v1/user/profile</a></li>
+<li><a href="user.html#put_v1_user_target">PUT /v1/user/target</a></li>
+</ul>
+<h3 id="プッシュ通知-api">プッシュ通知 API</h3>
+<ul>
+<li><a href="notify.html#post_v1_notify_subscribe">POST /v1/notify/subscribe</a></li>
+<li><a href="notify.html#post_v1_notify_unsubscribe">POST /v1/notify/unsubscribe</a></li>
+</ul>
+<h3 id="ヘルスケアデータ管理-api">ヘルスケアデータ管理 API</h3>
+<ul>
+<li><a href="data.html#post_v1_data_userid_kind">POST /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a></a></li>
+<li><a href="data.html#get_v1_data_userid_kind">GET /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a></a></li>
+<li><a href="data.html#get_v1_data_userid_kind_oid">GET /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="data.html#put_v1_data_userid_kind">PUT /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a></a></li>
+<li><a href="data.html#put_v1_data_userid_kind_oid">PUT /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="data.html#delete_v1_data_userid_kind">DELETE /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a></a></li>
+<li><a href="data.html#delete_v1_data_userid_kind_oid">DELETE /v1/data/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#kind">{{kind}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+</ul>
+<h3 id="ブログ管理-api">ブログ管理 API</h3>
+<ul>
+<li><a href="blog.html#post_v1_blog_userid_category">POST /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#get_v1_blog_userid_category">GET /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#get_v1_blog_userid_category_oid">GET /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="blog.html#put_v1_blog_userid_category">PUT /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#put_v1_blog_userid_category_oid">PUT /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="blog.html#delete_v1_blog_userid_category">DELETE /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#delete_v1_blog_userid_category_oid">DELETE /v1/blog/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="blog.html#post_v1_image_userid_category">POST /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#get_v1_image_userid_category_oid">GET /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="blog.html#get_v1_image_userid_category_oid_img">GET /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a>/img</a></li>
+<li><a href="blog.html#get_v1_image_userid_category_oid_info">GET /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a>/info</a></li>
+<li><a href="blog.html#delete_v1_image_userid_category">DELETE /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="blog.html#delete_v1_image_userid_category_oid">DELETE /v1/image/<a href="type.html#userid">{{userid}}</a>/<a href="type.html#category">{{category}}</a>/<a href="type.html#oid">{{oid}}</a></a></li>
+</ul>
+<h3 id="アプリケーション固有データ管理-api">アプリケーション固有データ管理 API</h3>
+<ul>
+<li><a href="store.html#get_v1_store_table">GET /v1/store/<a href="type.html#table">{{table}}</a></a></li>
+<li><a href="store.html#post_v1_store_table">POST /v1/store/<a href="type.html#table">{{table}}</a></a></li>
+<li><a href="store.html#put_v1_store_table">PUT /v1/store/<a href="type.html#table">{{table}}</a></a></li>
+<li><a href="store.html#delete_v1_store_table">DELETE /v1/store/<a href="type.html#table">{{table}}</a></a></li>
+</ul>
+<h3 id="コンテンツフィード-api">コンテンツフィード API</h3>
+<ul>
+<li><a href="feed.html#get_v1_feed">GET /v1/feed</a></li>
+<li><a href="feed.html#get_v1_feed_channel">GET /v1/feed/<a href="type.html#channel">{{channel}}</a></a></li>
+<li><a href="feed.html#get_v1_content_oid">GET /v1/content/<a href="type.html#oid">{{oid}}</a></a></li>
+<li><a href="feed.html#get_v1_servicefeed">GET /v1/servicefeed</a></li>
+</ul>
+<h3 id="デバイス情報-api">デバイス情報 API</h3>
+<ul>
+<li><a href="device.html#get_v1_device">GET /v1/device</a></li>
+</ul>
+<h3 id="更新情報-api">更新情報 API</h3>
+<ul>
+<li><a href="update.html#get_v1_last">GET /v1/last</a></li>
+<li><a href="update.html#get_v1_last_class">GET /v1/last/<a href="type.html#class">{{class}}</a></a></li>
+<li><a href="update.html#get_v1_hist_data_kind">GET /v1/hist/data/<a href="type.html#kind">{{kind}}</a></a></li>
+<li><a href="update.html#get_v1_hist_blog_category">GET /v1/hist/blog/<a href="type.html#category">{{category}}</a></a></li>
+<li><a href="update.html#get_v1_hist_image_category">GET /v1/hist/image/<a href="type.html#category">{{category}}</a></a></li>
+</ul>
+<h3 id="地理情報参照-api">地理情報参照 API</h3>
+<ul>
+<li><a href="gis.html#get_v1_gis_near">GET /v1/gis/near</a></li>
+</ul>
+<h3 id="ユーザ移動情報参照-api">ユーザ移動情報参照 API</h3>
+<ul>
+<li><a href="location.html#get_v1_location">GET /v1/location</a></li>
+</ul>
+<h3 id="統計情報-api">統計情報 API</h3>
+<ul>
+<li><a href="stat.html#get_v1_stat">GET /v1/stat</a></li>
+<li><a href="stat.html#get_v1_stat_kind">GET /v1/stat/<a href="type.html#kind">{{kind}}</a></a></li>
+</ul>
+<h3 id="crm-サービス連携-api">CRM サービス連携 API</h3>
+<ul>
+<li><a href="crm.html#get_service_login">GET /service/login</a></li>
+</ul>
+<h3 id="phr-インポート-api">PHR インポート API</h3>
+<ul>
+<li><a href="phr.html#post_v1_phr_import_fqdn">POST /v1/phr/import/<a href="type.html#fqdn">{{fqdn}}</a></a></li>
+</ul>
+</body>
+</noframes>
+</frameset>
+</html>

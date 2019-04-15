@@ -1,0 +1,504 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="auth-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="auth.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="ユーザ管理-api">ユーザ管理 API</h2>
+<p>HP Server に対して、ユーザの登録、抹消、認証、権限管理を行う機能です。 HP Server のサービスを利用するには、ユーザ登録を行った上で、サービスに ログインすることが必要となります。 一度、認証済ませたユーザは、ヘルスケアデータやブログを記録したり、 HP Server が提供する Web コンテンツを参照したりすることができます。</p>
+<p>また、ユーザは他の登録済みユーザに対して、自身のヘルスケアデータやブログ の参照権限を与えたり、権限を取り消したりすることが可能です。</p>
+<p>ユーザ認証については OAuth に対応しており、外部サービスのユーザアカウント をそのまま HP Server のアカウントとして認識することができます。 OAuth 認証に対応しているプロバイダは、下記の通りです。</p>
+<ul>
+<li>Google</li>
+<li>Yahoo Japan</li>
+<li>Facebook</li>
+<li>Twitter</li>
+</ul>
+<h3 id="ユーザ認証の処理シーケンス">ユーザ認証の処理シーケンス</h3>
+<p>Oauth 認証プロバイダをする場合、しない場合 (すぐ使う場合) それぞれについて、 処理の流れを記すと次のようになります。</p>
+<p>
+<a href="oauth-sequence-large.png"> <img src="oauth-sequence.png" alt="ユーザ認証のシーケンス図" /> </a> <br> (図をクリックすると、拡大表示されます。)
+</p>
+<h3 id="post-v1authregist"><a name="post_v1_auth_regist">POST /v1/auth/regist</a></h3>
+<h4 id="解説">[解説]</h4>
+<p>Oauth 認証プロバイダを使ってユーザを登録、またはOauth 認証プロバイダと連携済かどうかの判定をします。</p>
+<p>ユーザを登録する場合、つぎのような挙動になります。</p>
+<ul>
+<li>連携済みの HPID があればそれを返却</li>
+<li>無ければ HPID を新たに作成して返却</li>
+</ul>
+<p>連携済か判定する場合、つぎのような挙動になります。</p>
+<ul>
+<li>連携済みの HPID があればそれを返却</li>
+<li>連携済みの HPID が無ければエラーを返す</li>
+</ul>
+<p>クエリパラメタnot_exist=createを設定していた場合、ユーザ登録を行います。</p>
+<p>クエリパラメタnot_exist=errorを設定していた場合、連携すみか判定を行います。</p>
+<p>クエリパラメタnot_existは省略可能で、デフォルトの挙動はユーザを登録となります。</p>
+<p>OAuth 連携済みユーザが、アプリの再インストールや、機種変更等で再度「新規利用登録フロー」を通る際、OAuth idを手入力することになります。このとき、これまで使っていた HPID と連携させていないものであった場合、「HPID を新たに作成して返却」という挙動になります。その結果、ユーザに「OAuth 認証させたのに、データが無くなっている」という誤解が生じる可能性があります。この誤解が発生しないよう、連携済か判定する処理をつかい、連携していないことをユーザに通知する必要があります。</p>
+<h4 id="クエリパラメタ">[クエリパラメタ]</h4>
+<pre><code>not_exist={error|create}                # 省略可能。デフォルトは &quot;create&quot;</code></pre>
+<h4 id="リクエストデータ">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;oauth_domain&quot;: <a href="type.html#fqdn">{{fqdn}}</a>,             # OAuth 認証プロバイダの FQDN (&quot;google.com&quot; など)
+  &quot;oauth_userid&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth ユーザ ID
+  &quot;oauth_secret&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth シークレット
+  &quot;keep_login&quot;: <a href="type.html#bool">{{bool}}</a>,
+  &quot;not_exist&quot;: [error|create]
+}</code></pre>
+<h4 id="レスポンスデータ">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+  &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,                # 更新日時
+}</code></pre>
+<h4 id="ステータスコード">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+</ul>
+<h3 id="post-v1authmigrate"><a name="post_v1_auth_migrate">POST /v1/auth/migrate</a></h3>
+<h4 id="解説-1">[解説]</h4>
+<p>例えばOAuth IDの紐付けを変えたい、別アカウントのデータを移したい、といった要求に応じるため、移行のためのAPIが用意されています。</p>
+<p>本APIで想定している移行とは下記の2パターンです。</p>
+<ul>
+<li>OAuth ID への紐付け
+<ul>
+<li>OAuth ID への紐付けはさらに2パターン存在する
+<ul>
+<li>Oauth IDと紐付いていなかったアカウント(「すぐに使う」で作成)に対しOauthと紐づける</li>
+<li>すでに他のOauth IDと紐付いていたアカウントに対し別のOauthと紐づける</li>
+</ul></li>
+</ul></li>
+<li>指定した OAuth ID に紐付いた uid のデータを自分のデータとしてデータ移行する (move)
+<ul>
+<li>move 元となったユーザは存在するが、データがない状態となる</li>
+<li>元々あった自分のデータは破棄される</li>
+<li>データ移行対象となるコレクションは下記となります
+<ul>
+<li>data</li>
+<li>blog</li>
+<li>fs.files</li>
+<li>last</li>
+<li>hist</li>
+<li>phr</li>
+<li>dac.point</li>
+<li>dac.history.point</li>
+<li>dac.history.coupon</li>
+<li>badge</li>
+<li>last</li>
+<li>count</li>
+<li>days</li>
+<li>devices</li>
+<li>ranking</li>
+<li>total</li>
+</ul></li>
+</ul></li>
+</ul>
+<h4 id="クエリパラメタ-1">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-1">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # 現在のシークレット (パスワード)
+  &quot;oauth_domain&quot;: <a href="type.html#fqdn">{{fqdn}}</a>,             # 移行先 Oauth 認証プロバイダの FQDN (&quot;google.com&quot; など)
+  &quot;oauth_userid&quot;: <a href="type.html#str">{{str}}</a>,              # 移行先 OAuth ユーザ ID
+  &quot;oauth_secret&quot;: <a href="type.html#str">{{str}}</a>,              # 移行先 OAuth シークレット
+  &quot;option&quot;:[move|ignore]                # moveだと指定した OAuth ID に紐付いた uid のデータを自分のデータとしてデータ移行する (省略可能)
+}</code></pre>
+<h4 id="レスポンスデータ-1">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+  &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,                # 更新日時
+}</code></pre>
+<h4 id="ステータスコード-1">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>403 : Forbidden</li>
+<li>409 : Conflict</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="post-v1authunregist"><a name="post_v1_auth_unregist">POST /v1/auth/unregist</a></h3>
+<h4 id="解説-2">[解説]</h4>
+<p>ユーザアカウントを削除します。</p>
+<h4 id="クエリパラメタ-2">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-2">[リクエストデータ]</h4>
+<p>ローカルアカウントの場合:</p>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+  &quot;delete&quot;: <a href="type.html#bool">{{bool}}</a>                    # ユーザデータを消去するか否かの指定
+}</code></pre>
+<p>OAuth の場合:</p>
+<pre><code>{
+  &quot;oauth_domain&quot;: <a href="type.html#fqdn">{{fqdn}}</a>,             # OAuth 認証プロバイダの FQDN (&quot;google.com&quot; など)
+  &quot;oauth_userid&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth ユーザ ID
+  &quot;oauth_secret&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth シークレット
+  &quot;delete&quot;: <a href="type.html#bool">{{bool}}</a>                    # ユーザデータを消去するか否かの指定
+}</code></pre>
+<h4 id="レスポンスデータ-2">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+}</code></pre>
+<h4 id="ステータスコード-2">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="post-v1authlogin"><a name="post_v1_auth_login">POST /v1/auth/login</a></h3>
+<h4 id="解説-3">[解説]</h4>
+<p>ログインし、HTTP セッションをオープンします。</p>
+<h4 id="クエリパラメタ-3">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-3">[リクエストデータ]</h4>
+<p>ローカルアカウントの場合:</p>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+}</code></pre>
+<p>OAuth の場合:</p>
+<pre><code>{
+  &quot;oauth_domain&quot;: <a href="type.html#fqdn">{{fqdn}}</a>,             # OAuth 認証プロバイダの FQDN (&quot;google.com&quot; など)
+  &quot;oauth_userid&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth ユーザ ID
+  &quot;oauth_secret&quot;: <a href="type.html#str">{{str}}</a>,              # OAuth シークレット
+}</code></pre>
+<h4 id="レスポンスデータ-3">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ...]            # スコープ
+  &quot;cookies&quot;: [                          # クッキー
+    {
+      &quot;name&quot;: <a href="type.html#str">{{str}}</a>,                  # 名
+      &quot;value&quot;: <a href="type.html#str">{{str}}</a>,                 # 値
+      &quot;domain&quot;: <a href="type.html#str">{{str}}</a>,                # ドメイン [省略可]
+      &quot;path&quot;: <a href="type.html#str">{{str}}</a>,                  # パス [省略可]
+      &quot;expire&quot;: <a href="type.html#str">{{str}}</a>,                # 有効期限 [省略可]
+    },
+    ....                                # クッキー (件数分だけ繰り返し)
+  ]
+}</code></pre>
+<h4 id="ステータスコード-3">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>403 : Forbidden</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="get-v1authlogout"><a name="get_v1_auth_logout">GET /v1/auth/logout</a></h3>
+<h4 id="解説-4">[解説]</h4>
+<p>ログアウトして、HTTP セッションをクローズします。</p>
+<h4 id="クエリパラメタ-4">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-4">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-4">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+}</code></pre>
+<h4 id="ステータスコード-4">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+</ul>
+<h3 id="post-v1authpermit"><a name="post_v1_auth_permit">POST /v1/auth/permit</a></h3>
+<h4 id="解説-5">[解説]</h4>
+<p>アクセスキーを、別のユーザに与えることを許可します。</p>
+<h4 id="クエリパラメタ-5">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-5">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+  &quot;target&quot;: <a href="type.html#userid">{{userid}}</a>,                 # 別のユーザ ID
+  &quot;targetcode&quot;: <a href="type.html#str">{{str}}</a>,                # 別のユーザの開示用ID
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],          # スコープ
+  &quot;expire&quot;: <a href="type.html#int">{{int}}</a>,      　             # 有効日数
+ }</code></pre>
+<p>target とtargetcodeは排他的に使用可能（どちらか必須）</p>
+<h4 id="レスポンスデータ-5">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;target&quot;: <a href="type.html#userid">{{userid}}</a>,                 # 別のユーザ ID
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],          # スコープ
+}</code></pre>
+<h4 id="ステータスコード-5">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="post-v1authrevoke"><a name="post_v1_auth_revoke">POST /v1/auth/revoke</a></h3>
+<h4 id="解説-6">[解説]</h4>
+<p>アクセスキーを取り消します。</p>
+<h4 id="クエリパラメタ-6">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-6">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+  &quot;target&quot;: <a href="type.html#userid">{{userid}}</a>,                 # アクセスキー所有者のユーザID
+  &quot;owner&quot; : <a href="type.html#userid">{{userid}}</a>                  # アクセス権限オーナのユーザID
+ }
+ * targetとownerはどちらか一方を指定する
+ </code></pre>
+<h4 id="レスポンスデータ-6">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;target&quot;: <a href="type.html#userid">{{userid}}</a>,                 # アクセスキー所有者のユーザID
+  &quot;owner&quot; : <a href="type.html#userid">{{userid}}</a>                  # アクセス権限オーナのユーザID
+}
+*リクエストで指定したtargetまたはownerが返却される</code></pre>
+<h4 id="ステータスコード-6">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+<li>404 : Not Found</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="post-v1authinfo"><a name="post_v1_auth_info">POST /v1/auth/info</a></h3>
+<h4 id="解説-7">[解説]</h4>
+<p>全アクセスキーの情報を取得します。</p>
+<h4 id="クエリパラメタ-7">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-7">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;secret&quot;: <a href="type.html#str">{{str}}</a>,                    # OAuth シークレット
+}</code></pre>
+<h4 id="レスポンスデータ-7">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;count&quot;:  <a href="type.html#int">{{int}}</a>,                    # エントリ件数
+  &quot;entries&quot;:                            # キーのエントリ
+  [
+    {
+      &quot;type&quot;: <a href="type.html#int">{{int}}</a>,                  # 1: エクスポートしたキー、2: インポートしたキー
+      &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,             # ユーザ ID
+      &quot;target&quot;: <a href="type.html#userid">{{userid}}</a>,             # タイトル
+      &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],      # スコープ
+      &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,            # 登録日時
+      &quot;expire&quot;: <a href="type.html#datetime">{{datetime}}</a>,           # 有効期限 [省略可]
+    },
+    ...                                 # 件数分だけ繰り返し
+  ],
+  &quot;publicinfos&quot;:                        # ユーザに関する公開情報
+  [
+    {
+      &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,             # ユーザ ID
+      &quot;name&quot;: <a href="type.html#str">{{str}}</a>,                  # 名前
+      &quot;title&quot;: <a href="type.html#str">{{str}}</a>,                 # タイトル
+      &quot;icon&quot;: <a href="type.html#url">{{url}}</a>,                  # アイコンの URI
+      &quot;type&quot;: <a href="type.html#usertype">{{usertype}}</a>,             # ユーザー種別 [省略可]
+    },
+    ...                                 # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード-7">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>403 : Forbidden</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="get-v1authstatus"><a name="get_v1_auth_status">GET /v1/auth/status</a></h3>
+<h4 id="解説-8">[解説]</h4>
+<p>このAPIにアクセスしたユーザの連携先を取得する。 複数ある場合は登録日の降順で表示する。 結果を先頭からN件に絞り表示する場合はURLパラメータでlimit=N (Nは整数)を指定する。 (limit=1の場合は最新の登録された連携先が表示されることになる)</p>
+<h4 id="クエリパラメタ-8">[クエリパラメタ]</h4>
+<ul>
+<li>limit=<a href="type.html#int">{{int}}</a></li>
+</ul>
+<h4 id="リクエストデータ-8">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-8">[レスポンスデータ]</h4>
+<pre><code>{
+  status: <a href="type.html#status">{{status}}</a>,                   # API の実行結果
+  count: <a href="type.html#int">{{int}}</a>,                       # 本レスポンスデータで返すエントリ件数
+  &quot;entries&quot;:[
+    {
+        &quot;date&quot;: <a href="type.html#datetime">{{datetime}}</a>,           # 登録日
+        &quot;domain&quot;:  <a href="type.html#fqdn">{{fqdn}}</a>,            # OAuth 認証プロバイダの FQDN (&quot;google.com&quot; など)
+        &quot;appid&quot;: <a href="type.html#str">{{str}}</a>                # アプリケーション ID
+    },
+     .... ]
+}</code></pre>
+<h4 id="ステータスコード-8">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request # limit以外のパラメータを指定した、limit=数値以外を指定した、limitに負数または0を指定した</li>
+<li>403 : Forbidden # 認証に失敗した</li>
+</ul>
+<h3 id="post-v1tokenrequest"><a name="post_v1_token_request">POST /v1/token/request</a></h3>
+<h4 id="解説-9">[解説]</h4>
+<p>HP Server から OAuth 認証プロバイダに対して、リクエストトークンの発行 を要求します。</p>
+<h4 id="クエリパラメタ-9">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-9">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],          # スコープ [省略可]
+  &quot;expire&quot;: <a href="type.html#int">{{int}}</a>,      f             # 有効日数 [省略可]
+}</code></pre>
+<h4 id="レスポンスデータ-9">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;token&quot;: <a href="type.html#str">{{str}}</a>,                     # リクエストトークン
+  &quot;mtime&quot;: <a href="type.html#datetime">{{datetime}}</a>,                # 更新日時
+}</code></pre>
+<h4 id="ステータスコード-9">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+<li>404 : Not Found</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="post-v1tokenaccess"><a name="post_v1_token_access">POST /v1/token/access</a></h3>
+<h4 id="解説-10">[解説]</h4>
+<p>OAuth 認証プロバイダの発行したリクエストトークンを、クライアントから HP Server に通知します。</p>
+<h4 id="クエリパラメタ-10">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-10">[リクエストデータ]</h4>
+<pre><code>{
+  &quot;token&quot;: <a href="type.html#str">{{str}}</a>,                     # リクエストトークン
+}</code></pre>
+<h4 id="レスポンスデータ-10">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+                                        # 注: &quot;USED&quot; (既に使用中) も成功として扱うこと
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],          # スコープ
+}</code></pre>
+<h4 id="ステータスコード-10">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>401 : Unauthorized</li>
+<li>403 : Forbidden</li>
+<li>404 : Not Found</li>
+<li>500 : Internal Error</li>
+</ul>
+<h3 id="get-oauthlist"><a name="get_oauth_list">GET /oauth/list</a></h3>
+<h4 id="解説-11">[解説]</h4>
+<p>対応している、OAuth 認証プロバイダの一覧を取得する。</p>
+<h4 id="クエリパラメタ-11">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-11">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-11">[レスポンスデータ]</h4>
+<p>[ { “title”: <a href="type.html#str">{{str}}</a>, # 認証プロバイダ名 “domain”: <a href="type.html#fqdn">{{fqdn}}</a>, # 認証プロバイダのドメイン名 }, … # 件数分だけ繰り返し ]</p>
+<h4 id="ステータスコード-11">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+</ul>
+<h3 id="get-oauthloginfqdn"><a name="get_oauth_login_fqdn">GET /oauth/login/{{fqdn}}</a></h3>
+<h4 id="解説-12">[解説]</h4>
+<p>OAuth 認証プロバイダを介して、ログインします。 URI の <a href="type.html#fqdn">{{fqdn}}</a> には OAuth 認証プロバイダのドメイン名 (“google.com” 等) を 指定します。</p>
+<h4 id="クエリパラメタ-12">[クエリパラメタ]</h4>
+<pre><code>appid=<a href="type.html#appid">{{appid}}</a>                         # アプリケーション ID
+display={page|touch}                    # アプリケーションのディスプレイサイズ
+                                        #   &quot;page&quot;: PC サイズ、&quot;touch&quot;: モバイル機器サイズ
+redirect=<a href="type.html#pathname">{{pathname}}</a>                   # リダイレクト先のパス
+action={login|regist|unregist}          # アクション
+                                        #   &quot;login&quot;: ログイン、&quot;regist&quot;: 登録、&quot;unregist&quot;: 退会
+keep_login={0|1}                        # アクションが &quot;login&quot;、&quot;regist&quot; の場合のみ有効
+                                        #   &quot;1&quot; なら、シークレットの有効期限が無期限になる。
+force_delete={0|1}                      # アクションが &quot;unregist&quot; の場合のみ有効
+                                        #   &quot;1&quot; なら、ユーザのデータを消去する。</code></pre>
+<h4 id="リクエストデータ-12">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-12">[レスポンスデータ]</h4>
+<p>なし。</p>
+<h4 id="ステータスコード-12">[ステータスコード]</h4>
+<ul>
+<li>302 : Found</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-oauthcreate"><a name="get_oauth_create">GET /oauth/create</a></h3>
+<h4 id="解説-13">[解説]</h4>
+<p>OAuth 認証プロバイダを介さず、ローカルにユーザの登録を行います。</p>
+<h4 id="クエリパラメタ-13">[クエリパラメタ]</h4>
+<pre><code>appid=<a href="type.html#appid">{{appid}}</a>                         # アプリケーション ID
+                                        #    (デフォルトは無し)
+redirect=<a href="type.html#pathname">{{pathname}}</a>                   # リダイレクト先のパス
+                                        #    (デフォルトは無し)
+keep_login={0|1}                        # アクションが &quot;login&quot;、&quot;regist&quot; の場合のみ有効
+                                        #   &quot;1&quot; なら、シークレットの有効期                                             #    (デフォルトは &quot;0&quot;)</code></pre>
+<p>限が無期限になる。</p>
+<h4 id="リクエストデータ-13">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-13">[レスポンスデータ]</h4>
+<p>クエリパラメタに appid (アプリケーション ID) が指定された場合は、 HTTP レスポンスに Location ヘッダフィールドが付加され、リダイレクト先と して以下の URI が指示される。</p>
+<pre><code>http://<a href="type.html#appid">{{appid}}</a>@localhost/?oauth_domain=&amp;oauth_user=&amp;oauth_secret</code></pre>
+<p>appid が指定されなかった場合は、以下のページにリダイレクトされる。 ここで、<a href="type.html#pathname">{{pathname}}</a> はクエリパラメタ redirect の指定値である。</p>
+<pre><code>https://app.healthplyaer.com/<a href="type.html#pathname">{{pathname}}</a></code></pre>
+<h4 id="ステータスコード-13">[ステータスコード]</h4>
+<ul>
+<li>302 : Found</li>
+<li>500 : Internal Error</li>
+</ul>
+<h2 id="証明書ベースの認証-api">証明書ベースの認証 API</h2>
+<p>HP Server に対して、SSL クライアント証明書によるログイン認証を行う機能です。 本 API を利用する場合、クライアント側に適切な SSL 証明書がインストールされている 必要があります。</p>
+<h3 id="post-v1ssllogin"><a name="post_v1_ssl_login">POST /v1/ssl/login</a></h3>
+<h4 id="解説-14">[解説]</h4>
+<p>SSL クライアント証明書に基づくログイン認証を実行します。</p>
+<h4 id="クエリパラメタ-14">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ-14">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-14">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;userid&quot;: <a href="type.html#userid">{{userid}}</a>,                 # ユーザ ID
+  &quot;scope&quot;: [ <a href="type.html#scope">{{scope}}</a>, ... ],          # 割り当て済みの scope
+  &quot;cookies&quot;: [                          # 使用可能なクッキー
+    {
+      &quot;name&quot;: <a href="type.html#str">{{str}}</a>,
+      &quot;value&quot;: <a href="type.html#str">{{str}}</a>,
+      &quot;_domain_&quot;: <a href="type.html#str">{{str}}</a>,
+      &quot;_path_&quot;: <a href="type.html#str">{{str}}</a>,
+      &quot;_expire_&quot;: <a href="type.html#str">{{str}}</a>
+    }, ...
+  ]
+}</code></pre>
+<h4 id="ステータスコード-14">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>400 : Bad Request</li>
+<li>403 : Forbidden</li>
+<li>500 : Internal Error</li>
+</ul>
+</body>
+</noframes>
+</frameset>
+</html>

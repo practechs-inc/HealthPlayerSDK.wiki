@@ -1,0 +1,113 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<body>
+<h2 id="統計情報-api">統計情報 API</h2>
+<p>統計情報を参照する機能です。</p>
+<p>特定の集計条件を基にして、統計情報を参照することができます。 このとき指定できる条件としては、以下の項目があります。</p>
+<ul>
+<li>性別</li>
+<li>年齢</li>
+<li>期間</li>
+<li>最小値</li>
+<li>最大値</li>
+</ul>
+<h3 id="get-v1stat"><a name="get_v1_stat">GET /v1/stat</a></h3>
+<h4 id="解説">[解説]</h4>
+<p>統計情報を取得します。</p>
+<h4 id="クエリパラメタ">[クエリパラメタ]</h4>
+<p>なし。</p>
+<h4 id="リクエストデータ">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す統計情報の件数
+  &quot;entries&quot;:                            # 統計情報エントリ
+  [
+    {
+      &quot;item&quot;: <a href="type.html#item">{{item}}</a>,                 # アイテム
+      &quot;date&quot;: <a href="type.html#datetime">{{datetime}}</a>,             # 最終更新日時
+    },
+    ...                                 # エントリ件数分だけ繰り返し
+  ],
+}</code></pre>
+<h4 id="ステータスコード">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+<h3 id="get-v1statkind"><a name="get_v1_stat_kind">GET /v1/stat/{{kind}}</a></h3>
+<p>特定種別 (身長、体重、心拍数、…) の統計情報を取得します。 <a href="type.html#kind">{{kind}}</a> には、その種別を指定します。</p>
+<h4 id="解説-1">[解説]</h4>
+<h4 id="クエリパラメタ-1">[クエリパラメタ]</h4>
+<p>クエリパラメタでは、統計の対象とするデータの情報を指定します。</p>
+<pre><code>gender=<a href="type.html#str">{{str}}</a>                          # 性別 (省略時は性別不問)
+age=<a href="type.html#str">{{str}}</a>                             # 年齢 (省略時は年齢不問)
+term={7day|30day|90day}                 # 期間 (7日、30日、90日、省略時は 90日)
+min=<a href="type.html#float">{{float}}</a>                           # 最小値 (省略時は最小値なし)
+max=<a href="type.html#float">{{float}}</a>                           # 最大値 (省略時は最大値なし)</code></pre>
+<h4 id="リクエストデータ-1">[リクエストデータ]</h4>
+<p>なし。</p>
+<h4 id="レスポンスデータ-1">[レスポンスデータ]</h4>
+<pre><code>{
+  &quot;status&quot;: <a href="type.html#status">{{status}}</a>,                 # API の実行結果
+  &quot;kind&quot;: <a href="type.html#kind">{{kind}}</a>,                     # 種別
+  &quot;date&quot;: <a href="type.html#datetime">{{datetime}}</a>,                 # 登録日時
+  &quot;unit&quot;: <a href="type.html#str">{{str}}</a>,                      # 単位
+  &quot;group&quot;: {                            # 統計の対象としたデータの条件
+    &quot;gender&quot;: <a href="type.html#str">{{str}}</a>,                  # 性別
+    &quot;age&quot;: <a href="type.html#str">{{str}}</a>,                     # 年齢
+    &quot;term&quot;: <a href="type.html#term">{{term}}</a>,                   # 期間
+    &quot;min&quot;: <a href="type.html#float">{{float}}</a>,                   # 最小値 [省略可]
+    &quot;max&quot;: <a href="type.html#float">{{float}}</a>,                   # 最大値 [省略可]
+  }
+  &quot;average&quot;: {                          # 平均値
+    &quot;value&quot;: <a href="type.html#float">{{float}}</a>,                 # 値
+  }
+  &quot;self&quot;: {                             # データ全体における、自身の値の位置
+    &quot;value&quot;: <a href="type.html#float">{{float}}</a>,                 # 値
+    &quot;rank&quot;: <a href="type.html#float">{{float}}</a>,                  # 上位何パーセントに位置するのか
+  }
+  &quot;count&quot;: <a href="type.html#int">{{int}}</a>,                     # 本レスポンスデータで返す統計情報の件数
+  &quot;entries&quot;:                            # 棒グラフを描くためのデータ
+                                        # 配列の各要素が、棒 1 本のデータ
+  [
+    {
+      &quot;value&quot;: <a href="type.html#float">{{float}}</a>,               # 横軸の値
+      &quot;rate&quot;: <a href="type.html#float">{{float}}</a>,                # 縦軸の値
+      &quot;step&quot;: <a href="type.html#float">{{float}}</a>,                # 縦軸の幅
+    },
+    ...                                 # 件数分だけ繰り返し
+  ],
+}</code></pre>
+<p>“entries” の部分について補足します。 “entries” は、棒グラフを書くための情報です。 たとえば次のようなデータであったとすると、</p>
+<pre><code>&quot;entries&quot; : [
+   &quot;value&quot;:  2.0, &quot;rate&quot;, 2.0, &quot;step&quot;: 2.0,
+   &quot;value&quot;:  4.0, &quot;rate&quot;, 7.0, &quot;step&quot;: 2.0,
+   &quot;value&quot;:  6.0, &quot;rate&quot;, 5.0, &quot;step&quot;: 2.0,
+   &quot;value&quot;:  8.0, &quot;rate&quot;, 3.0, &quot;step&quot;: 2.0,
+   &quot;value&quot;: 10.0, &quot;rate&quot;, 1.0, &quot;step&quot;: 2.0,
+]</code></pre>
+<p>次のような棒グラフを描くことを意図しています。</p>
+<p>
+<img src="bar-graph.png" alt="棒グラフ" />
+</p>
+<h4 id="ステータスコード-1">[ステータスコード]</h4>
+<ul>
+<li>200 : OK</li>
+<li>403 : Forbidden</li>
+<li>401 : Unauthorized</li>
+<li>404 : Not Found</li>
+</ul>
+</body>
+</html>

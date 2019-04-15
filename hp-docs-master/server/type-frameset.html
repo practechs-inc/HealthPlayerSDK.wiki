@@ -1,0 +1,194 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title>REST API for HEALTHPLAYER</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <link rel="stylesheet" href="server.css" />
+</head>
+<frameset rows="100,*">
+<frame src="type-head.html" name="head" title="REST API for HEALTHPLAYER head">
+<frameset cols="200,*">
+<frame src="toc.html" name="toc" title="REST API for HEALTHPLAYER toc">
+<frame src="type.html" name="main" title="REST API for HEALTHPLAYER main">
+</frameset>
+<noframes>
+<body>
+<div id="header">
+<h1 class="title">REST API for HEALTHPLAYER</h1>
+</div>
+<h2 id="データ型">データ型</h2>
+<p>本書の URI やクエリパラメタ、リクエストデータ、レスポンスデータの解説の 中で</p>
+<pre><code>GET /v1/about/user/{{userid}}</code></pre>
+<p>のように <code>{{</code> と <code>}}</code> で囲って表した部分は、字句的にその文字列そのものを 意味するのではなく、「そのデータ型の値」を意味します。 つまり、上の例の {{userid}} は「{{userid}} 型の値」を表しています。 (この {{userid}} は名前の通り、ユーザ ID を表現するためのデータ型です。) REST API では、他にもいくつものデータ型を規定しています。 本章では、これらデータ型について解説します。</p>
+<p>なお URI の中に、あるデータ型の値を記述する際は、URI やクエリパラメタの エンコーディング処理規約に従ってエンコードされなくてはなりません。 たとえば、“:” (コロン) は “%3f” に変換する必要があります。</p>
+<p>同様に、リクエストデータ、レスポンスデータ内においては、JSON 形式に従います。 文字列表現の値は <code>""</code> (ダブルクォート) で括らなくてはなりません。</p>
+<p>特に断らない限り、文字列で表現した値の英大文字と英小文字は区別されます。</p>
+<h3 id="appid"><a name="appid">{{appid}}</a></h3>
+<p>アプリケーション ID 型。 以下の形式に従って表現した、1 ～ 64 文字の文字列です。</p>
+<pre><code>{{appname}}-{{platform}}-r{{revision}}</code></pre>
+<p>{{appname}} はアプリケーション名を意味し “A” ～ “Z”、“a” ～ “Z”、“0” ～ “9” で表現します。 割り当て済みの名称は、次の通りです。 割り当て済みの名称は、次の通りです。</p>
+<ul>
+<li>“hp” (HEALTHPLAYER)</li>
+</ul>
+<p>{{platform}} はプラットフォームを意味します。 “A” ～ “Z”、“a” ～ “Z” で表現します。</p>
+<ul>
+<li>“a” (Android)</li>
+<li>“i” (iOS)</li>
+</ul>
+<p>{{revision}} はアプリケーションのリビジョンを意味し、 “0” ～ “9” および “.” (終止符) で表現します。</p>
+<pre><code>例: hp-i-r20130101</code></pre>
+<h3 id="binary"><a name="binary">{{binary}}</a></h3>
+<p>バイナリデータ型。 イメージデータ等を扱う際に使用します。 最大長は 256 Kbytes です。</p>
+<h3 id="bool"><a name="bool">{{bool}}</a></h3>
+<p>論理型。有効な値は、true および false です。</p>
+<h3 id="category"><a name="category">{{category}}</a></h3>
+<p>ブログやイメージデータのカテゴリ型。 文字列で表現します。 有効な値は、今のところ “eat” (食事の摂取カロリー用) のみです。</p>
+<h3 id="channel"><a name="channel">{{channel}}</a></h3>
+<p>チャネル ID 型。文字列で表現される。</p>
+<h3 id="class"><a name="class">{{class}}</a></h3>
+<p>データのクラス (データを大別して分類したもの) を表す型。 文字列で表現します。 有効な値は、以下の通りです。</p>
+<ul>
+<li>“user” (ユーザのプロファイルデータ)</li>
+<li>“data” (ヘルスケアデータ)</li>
+<li>“blog” (ブログデータ)</li>
+<li>“image” (イメージデータ)</li>
+<li>“badge” (バッジデータ)</li>
+</ul>
+<h3 id="datetime"><a name="datetime">{{datetime}}</a></h3>
+<p>日時型。 以下のいずれかの形式に従って表現した文字列です。</p>
+<ul>
+<li><p>YYYY-MM-DD (日付のみ)</p></li>
+<li><p>YYYY-MM-DD “T” HH:MM:SS (日付と時刻)</p></li>
+<li><p>YYYY-MM-DD “T” HH:MM:SS “+” HH:MM (日付と時刻とタイムゾーン)</p>
+<p>例: 2013-12-31 <br> 例: 2013-12-31T23:59:59 <br> 例: 2013-12-31T23:59:59+09:00 <br></p></li>
+</ul>
+<h3 id="devid"><a name="devid">{{devid}}</a></h3>
+<p>ヘルスケアデバイス ID 型。 1～256 文字の文字列で表現します。 以下のいずれかの形式でなくてはなりません。</p>
+<ul>
+<li>{{devname}}</li>
+<li>{{devname}}:{{serial}}</li>
+</ul>
+<p>ここで、{{devname}} はデバイス名を表す 1 文字以上の文字列です。 “A” ～ “Z”、“a” ～ “Z”、“0” ～ “9”、および “-” (ハイフン マイナス) で構成 されます。 以下は、予約済みデバイスの名です。</p>
+<ul>
+<li>“MANUAL” (手入力したヘルスケアデータ)</li>
+<li>“MANPOROID” (同名のアプリケーションによって生成されたデータ)</li>
+</ul>
+<p>{{serial}} はデバイスのシリアル番号を表す 1 文字以上の文字列です。 ASCII のうち “:” (コロン) を除いた “!” ～ “~” (チルダ) の文字が使えます。</p>
+<p>以下は、{{devid}} の記述例です。</p>
+<pre><code>例: TANITA-BC-504:XYZ-0123
+例: TANITA-BC-504</code></pre>
+<h3 id="float"><a name="float">{{float}}</a></h3>
+<p>浮動小数点数型。 64 ビット IEEE 754 形式です。</p>
+<h3 id="format"><a name="format">{{format}}</a></h3>
+<p>データ形式型。 文字列で表現します。 有効な値は、以下の通りです。</p>
+<ul>
+<li>“GIF” (GIF イメージ形式)</li>
+<li>“JPEG” (PNG イメージ形式)</li>
+<li>“PNG” (PNG イメージ形式)</li>
+</ul>
+<h3 id="fqdn"><a name="fqdn">{{fqdn}}</a></h3>
+<p>FQDN (fully qualified domain name) 型。 文字列で、1 ～ 1024 文字。</p>
+<h3 id="gender"><a name="gender">{{gender}}</a></h3>
+<p>性別型。 有効な値は、文字列 “MALE” (男) と “FEMALE” (女) です。</p>
+<h3 id="int"><a name="int">{{int}}</a></h3>
+<p>整数型。 64 ビット符号あり整数を表します。</p>
+<h3 id="item"><a name="item">{{item}}</a></h3>
+<p>統計情報のアイテム型。 1 ～ 16 文字で構成される文字列で、“A” ～ “Z”、“a” ～ “z”、“0” ～ “9”、 "_" (下線) で構成されます。</p>
+<h3 id="kind"><a name="kind">{{kind}}</a></h3>
+<p>ヘルスケアデータ種別型。 文字列で表現します。 有効な値は表:<a href="../sdk-summary.html#kindunit_table">ヘルスケアデータ種別</a>を参照してください。</p>
+<h3 id="location"><a name="location">{{location}}</a></h3>
+<p>緯度と経度。 以下のように緯度、経度の順で浮動小数点数を並べた配列の形で表現します。</p>
+<pre><code>{{float}},{{float}}</code></pre>
+<p>ただし JSON 形式内で使用する場合は、以下のように配列の形で表現します。</p>
+<pre><code>[ {{float}}, {{float}} ]</code></pre>
+<h3 id="oid"><a name="oid">{{oid}}</a></h3>
+<p>OID (オブジェクト ID) 型。 “A” ～ “Z”、“a” ～ “z”、“0” ～ “9” から構成された文字列で、1～64 文字で なければなりません。</p>
+<pre><code>例: 51233db5e4960603ec64ca2f</code></pre>
+<h3 id="pathname"><a name="pathname">{{pathname}}</a></h3>
+<p>URI パス名型。 RFC3986 で規定されている絶対 URI のパス部分を文字列で表した型で、最大長は 1024 bytes です。</p>
+<h3 id="scope"><a name="scope">{{scope}}</a></h3>
+<p>スコープ型。 データの公開範囲を規定する際に用います。 この型は JSON 形式の中でしか使われず、以下のような 構造を持ちます。</p>
+<pre><code>{
+  &quot;class&quot;: {{class}},                   # データのクラス
+  &quot;kind&quot;: {{kind}},                     # ヘルスケアデータ種別
+  &quot;category&quot;: {{category}},             # カテゴリ [省略可]
+}</code></pre>
+<p>スコープ型では、値として “*” を与えることが可能です。 “*” は「任意の値」を意味します。 以下に、記述例を示します。</p>
+<pre><code>{
+  &quot;class&quot;: &quot;blog&quot;,
+  &quot;kind&quot;: &quot;*&quot;,
+}</code></pre>
+<h3 id="status"><a name="status">{{status}}</a></h3>
+<p>REST API ステータスコード型。 実際の値は文字列で、今のところ規定している値とその意味は、以下の通りです。</p>
+<ul>
+<li>“OK” (成功)</li>
+<li>“NG” (失敗)</li>
+<li>“USED” (既に使用中)</li>
+</ul>
+<h3 id="str"><a name="str">{{str}}</a></h3>
+<p>Unicode 文字列型。 最大長は 8 Kbytes です。</p>
+<h3 id="term"><a name="term">{{term}}</a></h3>
+<p>期間型。 0 以上の整数の末尾に、次のいずれかの接尾子を付けた文字列です。</p>
+<ul>
+<li><p>“sec” (秒)</p></li>
+<li><p>“min” (分)</p></li>
+<li><p>“hour” (時)</p></li>
+<li><p>“day” (日)</p>
+<p>例: 30min <br> 例: 1hour <br></p></li>
+</ul>
+<p>最大 16 文字以内でなければなりません。</p>
+<h3 id="text"><a name="text">{{text}}</a></h3>
+<p>Unicode 文字列型。 最大長は 64 Kbytes です。</p>
+<h3 id="unit"><a name="unit">{{unit}}</a></h3>
+<p>ヘルスケアデータ値の単位を表す型。 文字列で表現します。 ヘルスケアデータ種別との対応については、 表:<a href="../sdk-summary.html#kindunit_table">ヘルスケアデータ種別</a>を参照してください。</p>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ヘルスケアデータ種別 {{unit}} で指定可能な単位文字列</td>
+</tr>
+</tbody>
+</table>
+<p>1日の歩行距離 “m” (メートル)、“km” (キロメートル)</p>
+1日の歩数 “steps/day” (歩/日)、 “steps/###hour” (歩/###時)、 “steps/###min” (歩/###分)
+</td>
+<p>移動距離 “m” (メートル)、 “km” (キロメートル)</p>
+<p>移動場所 “degree” (度; 緯度・経度の「度」)</p>
+<p>活動消費カロリー “kcal/###hour” (キロカロリー/###時)、 “kcal/###min” (キロカロリー/###分)</p>
+<p>活動量 “Ex” (エクササイズ)</p>
+<p>基礎代謝 “cal” (カロリー)、 “kcal” (キロカロリー)</p>
+<p>胸囲 “cm” (センチメートル)</p>
+<p>筋肉量 “kg” (キログラム)</p>
+<p>血中グルコース濃度 “mg/dl” (ミリグラム/デシリットル)</p>
+<p>月経期 “day” (日)</p>
+<p>呼吸速度 “{breaths}/min” (呼吸回数/分)</p>
+<p>骨質量 “kg” (キログラム)</p>
+<p>骨密度 “g/{cm}2” (グラム/センチメートル<sup>2</sup>)</p>
+<p>コレステロール値 “mg/dl” (ミリグラム/デシリットル)</p>
+<p>最高血圧 “mm[Hg]” (水銀柱ミリメートル)</p>
+<p>最低血圧 “mm[Hg]” (水銀柱ミリメートル)</p>
+<p>消費カロリー “kcal/day” (キロカロリー/日)、 “kcal/###hour” (キロカロリー/###時)、 “kcal/###min” (キロカロリー/###分)</p>
+<p>身長 “cm” (センチメートル)</p>
+<p>心拍数 “{beats}/min” (心拍回数/分)</p>
+<p>摂取カロリー “cal” (カロリー)、“kcal” (キロカロリー)</p>
+<p>体温 “C” (摂氏)、“F” (華氏)</p>
+<p>体脂肪率 “%” (パーセント)</p>
+<p>体重 “kg” (キログラム)</p>
+<p>体水分率 “%” (パーセント)</p>
+<p>尿酸値 “mg/dl” (ミリグラム/デシリットル)</p>
+<p>ヘモグロビン血中量 “mg/dl” (ミリグラム/デシリットル)、 “mmol/L” (モル/リットル) ——————————————————————</p>
+<h3 id="uri"><a name="uri">{{uri}}</a></h3>
+<p>URI 型。 RFC3986 で規定されている、絶対 URI を文字列で表現したもの。 ただし、スキームは HTTP もしくは HTTPS でなくてはなりません。 最大長は、2048 bytes です。</p>
+<h3 id="userid"><a name="userid">{{userid}}</a></h3>
+<p>ユーザ ID 型。 ユーザ ID を表す UUID 文字列でなければなりません。</p>
+<pre><code>例: 55fee068-a0d4-4b81-9418-1f50b2dc4f08</code></pre>
+<h3 id="usertype"><a name="usertype">{{usertype}}</a></h3>
+<p>ユーザーの種別を表す型。</p>
+<pre><code>service: 企業ユーザー (サービス)
+personal: 一般ユーザー (個人)</code></pre>
+</body>
+</noframes>
+</frameset>
+</html>
