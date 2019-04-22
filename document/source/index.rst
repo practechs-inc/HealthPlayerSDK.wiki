@@ -9,10 +9,10 @@ healthplayer's documentation for android
 
 .. toctree::
    :maxdepth: 2
-   :caption: Overview:
+   :caption: 目次:
    :numbered:
 
-   others
+   other_links
 
 *******************
 First
