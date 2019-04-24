@@ -17,6 +17,7 @@ Requirement
 * jdk 7 or 8 (only for Oracle JDK)
 * adk
 * Health Player SDK
+* 対応デバイス
 
   * devicemanager-release.aar
   * modelmanager-release.aar
@@ -29,3 +30,4 @@ Install
 
 以上で導入は完了です.
 
+また、Androidの端末の `設定` からBluetoothで対応デバイスとペアリングを行って下さい.
