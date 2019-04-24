@@ -28,6 +28,7 @@ Write code to use sdk
 ModelManager
 =============
 SDK 概要 より
+
   ユーザの Healthcare data へのアクセスを行うための API クラスです。
   ユーザ作成(createUser) を除き、全てのインターフェースは HEALTHPLAYER Framework へのログインを行う必要があります。
   インターネットへの接続性がない場合には、オフラインモードで動作します。

@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>2. Tutorial &#8212; healthplayer 1.0.0 ドキュメント</title>
+    <link rel="stylesheet" href="_static/nature.css" type="text/css" />
+    <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+    <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
+    <script type="text/javascript" src="_static/jquery.js"></script>
+    <script type="text/javascript" src="_static/underscore.js"></script>
+    <script type="text/javascript" src="_static/doctools.js"></script>
+    <script type="text/javascript" src="_static/language_data.js"></script>
+    <script type="text/javascript" src="_static/translations.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="3. その他" href="other_links.html" />
+    <link rel="prev" title="1. Install" href="install.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="総合索引"
+             accesskey="I">索引</a></li>
+        <li class="right" >
+          <a href="other_links.html" title="3. その他"
+             accesskey="N">次へ</a> |</li>
+        <li class="right" >
+          <a href="install.html" title="1. Install"
+             accesskey="P">前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <div class="section" id="tutorial">
+<h1>2. Tutorial<a class="headerlink" href="#tutorial" title="このヘッドラインへのパーマリンク">¶</a></h1>
+<div class="section" id="introduction">
+<h2>2.1. Introduction<a class="headerlink" href="#introduction" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<p>ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
+Sample Appも参考にして下さい.</p>
+</div>
+<div class="section" id="sample-code">
+<h2>2.2. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<div class="highlight-java notranslate"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre>  1
+  2
+  3
+  4
+  5
+  6
+  7
+  8
+  9
+ 10
+ 11
+ 12
+ 13
+ 14
+ 15
+ 16
+ 17
+ 18
+ 19
+ 20
+ 21
+ 22
+ 23
+ 24
+ 25
+ 26
+ 27
+ 28
+ 29
+ 30
+ 31
+ 32
+ 33
+ 34
+ 35
+ 36
+ 37
+ 38
+ 39
+ 40
+ 41
+ 42
+ 43
+ 44
+ 45
+ 46
+ 47
+ 48
+ 49
+ 50
+ 51
+ 52
+ 53
+ 54
+ 55
+ 56
+ 57
+ 58
+ 59
+ 60
+ 61
+ 62
+ 63
+ 64
+ 65
+ 66
+ 67
+ 68
+ 69
+ 70
+ 71
+ 72
+ 73
+ 74
+ 75
+ 76
+ 77
+ 78
+ 79
+ 80
+ 81
+ 82
+ 83
+ 84
+ 85
+ 86
+ 87
+ 88
+ 89
+ 90
+ 91
+ 92
+ 93
+ 94
+ 95
+ 96
+ 97
+ 98
+ 99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="kn">package</span> <span class="nn">net.healthplayer.sampleforsdk</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">android.support.v7.app.AppCompatActivity</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">android.os.Bundle</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">android.view.View</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.*</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.util.LogUtil</span><span class="o">;</span>
+
+<span class="kn">import</span> <span class="nn">java.util.ArrayList</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.Calendar</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.List</span><span class="o">;</span>
+
+
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">MainActivity</span> <span class="kd">extends</span> <span class="n">AppCompatActivity</span> <span class="kd">implements</span> <span class="n">DeviceObserver</span> <span class="o">{</span>
+<span class="c1">//    public class MainActivity extends AppCompatActivity implements SensorObserver, DeviceObserver {</span>
+
+    <span class="kd">private</span> <span class="n">HealthPlayerDeviceManager</span> <span class="n">dm</span> <span class="o">=</span> <span class="n">HealthPlayerDeviceManager</span><span class="o">.</span><span class="na">getInstance</span><span class="o">();</span>
+    <span class="kd">private</span> <span class="n">HealthPlayerModelManager</span> <span class="n">mm</span> <span class="o">=</span> <span class="n">HealthPlayerModelManager</span><span class="o">.</span><span class="na">getInstance</span><span class="o">();</span>
+    <span class="kd">private</span> <span class="n">DeviceObserver</span> <span class="n">deviceObserver</span><span class="o">;</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">protected</span> <span class="kt">void</span> <span class="nf">onCreate</span><span class="o">(</span><span class="n">Bundle</span> <span class="n">savedInstanceState</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// prepare variables</span>
+        <span class="n">UserProfileEntity</span> <span class="n">profile</span><span class="o">;</span>
+
+        <span class="c1">// normal initialize app</span>
+        <span class="kd">super</span><span class="o">.</span><span class="na">onCreate</span><span class="o">(</span><span class="n">savedInstanceState</span><span class="o">);</span>
+        <span class="n">setContentView</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">layout</span><span class="o">.</span><span class="na">activity_main</span><span class="o">);</span>
+        <span class="n">findViewById</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">id</span><span class="o">.</span><span class="na">button</span><span class="o">).</span><span class="na">setOnClickListener</span><span class="o">(</span>
+                <span class="k">new</span> <span class="n">View</span><span class="o">.</span><span class="na">OnClickListener</span><span class="o">()</span> <span class="o">{</span>
+                    <span class="nd">@Override</span>
+                    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">onClick</span><span class="o">(</span><span class="n">View</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
+                        <span class="n">buttonClick</span><span class="o">(</span><span class="n">v</span><span class="o">);</span>
+                    <span class="o">}</span>
+                <span class="o">}</span>
+        <span class="o">);</span>
+
+        <span class="c1">// ModelManager init</span>
+        <span class="n">mm</span><span class="o">.</span><span class="na">init</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
+        <span class="c1">// Licence check</span>
+        <span class="c1">// Register License Code to use SDK</span>
+        <span class="k">if</span> <span class="o">(!</span><span class="n">mm</span><span class="o">.</span><span class="na">registerLicense</span><span class="o">(</span><span class="s">&quot;U2FsdGVkX1+HerQxIOhuKJpZJ9oSlQF/VFiqQghMsROLXKhCuP1sGXUcdoA2tpYUWH84XxqClDQd/wRGX4BHm29VpTLlHoeJUncHFUzDf9g8Ncy1Ur142Ve7kMP3N/scUI9hia4qOrVUG3Az82kvdFeTRaElyyegvbOtBCJyZ/R1ZiJfYKFZXvMNv9NUIul4oM8qwC/WUzDTX0sO+E+bzwg3k34ZNHa/nl1mlSj5nzRoVYQkt237IPbStQ1Vc07YfT5OwsbmoDNqjr2abE7cdLzA1XFcvWMDL8y558AF+rV0giz5wKMBfhCsY0eNC6DsLm4R339vWSHv4fzETC7Fpg==&quot;</span><span class="o">))</span> <span class="o">{</span>
+            <span class="n">LogUtil</span><span class="o">.</span><span class="na">d</span><span class="o">(</span><span class="s">&quot;BaseSetting&quot;</span><span class="o">,</span> <span class="s">&quot;[onClick] Failed to register License.&quot;</span><span class="o">);</span>
+        <span class="o">}</span>
+        <span class="c1">// DeviceManager init after ModelManager init</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">init</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
+
+        <span class="c1">// Try Login to use HealthPlayer with server</span>
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="k">if</span> <span class="o">(!</span><span class="n">mm</span><span class="o">.</span><span class="na">login</span><span class="o">(</span><span class="s">&quot;abcdefghijk&quot;</span><span class="o">,</span> <span class="s">&quot;abcdefghijk&quot;</span><span class="o">))</span> <span class="o">{</span>
+                <span class="n">mm</span><span class="o">.</span><span class="na">createUserAnonymous</span><span class="o">(</span><span class="s">&quot;abcdefghijk&quot;</span><span class="o">,</span> <span class="s">&quot;abcdefghijk&quot;</span><span class="o">);</span>
+            <span class="o">}</span>
+        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="n">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">LogUtil</span><span class="o">.</span><span class="na">d</span><span class="o">(</span><span class="s">&quot;BaseSetting&quot;</span><span class="o">,</span> <span class="s">&quot;[onClick] Failed to Login.&quot;</span><span class="o">);</span>
+            <span class="n">e</span><span class="o">.</span><span class="na">printStackTrace</span><span class="o">();</span>
+        <span class="o">}</span>
+
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="c1">// get profiles</span>
+            <span class="n">List</span><span class="o">&lt;</span><span class="n">UserProfileEntity</span><span class="o">&gt;</span> <span class="n">profiles</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">UserProfileEntity</span><span class="o">&gt;();</span>
+            <span class="n">mm</span><span class="o">.</span><span class="na">getProfile</span><span class="o">(</span><span class="n">profiles</span><span class="o">);</span>
+            <span class="c1">// Create user entity</span>
+            <span class="n">Calendar</span> <span class="n">birth</span> <span class="o">=</span> <span class="n">Calendar</span><span class="o">.</span><span class="na">getInstance</span><span class="o">();</span>
+            <span class="n">birth</span><span class="o">.</span><span class="na">set</span><span class="o">(</span><span class="mi">1998</span><span class="o">,</span> <span class="mi">1</span><span class="o">,</span> <span class="mi">17</span><span class="o">);</span>
+            <span class="n">String</span> <span class="n">gender</span> <span class="o">=</span> <span class="s">&quot;1&quot;</span><span class="o">;</span>
+            <span class="kt">double</span> <span class="n">height</span> <span class="o">=</span> <span class="mf">160.0</span><span class="o">;</span>
+            <span class="kt">double</span> <span class="n">weight</span> <span class="o">=</span> <span class="mf">50.2</span><span class="o">;</span>
+            <span class="n">String</span> <span class="n">area</span> <span class="o">=</span> <span class="s">&quot;tokyo&quot;</span><span class="o">;</span>
+            <span class="n">profile</span> <span class="o">=</span> <span class="k">new</span> <span class="n">UserProfileEntity</span><span class="o">(</span><span class="n">birth</span><span class="o">,</span> <span class="n">gender</span><span class="o">,</span> <span class="n">height</span><span class="o">,</span> <span class="n">weight</span><span class="o">,</span> <span class="n">area</span><span class="o">);</span>
+
+            <span class="c1">// Set User profile of this user</span>
+            <span class="n">mm</span><span class="o">.</span><span class="na">setProfile</span><span class="o">(</span><span class="n">profile</span><span class="o">);</span>
+        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="n">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">e</span><span class="o">.</span><span class="na">printStackTrace</span><span class="o">();</span>
+        <span class="o">}</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">attachDeviceObserver</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
+    <span class="o">}</span>
+
+    <span class="c1">// method for click event</span>
+    <span class="kd">private</span> <span class="kt">void</span> <span class="nf">buttonClick</span><span class="o">(</span><span class="n">View</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
+        <span class="n">String</span> <span class="n">devicename</span> <span class="o">=</span> <span class="s">&quot;UA-851PBT-C&quot;</span><span class="o">;</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">invokeBluetooth</span><span class="o">(</span><span class="n">devicename</span><span class="o">);</span>
+<span class="c1">//        mm.acquireHealthcareData();</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">getPedometerDevice</span><span class="o">();</span>
+    <span class="o">}</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">protected</span> <span class="kt">void</span> <span class="nf">onDestroy</span><span class="o">()</span> <span class="o">{</span>
+        <span class="c1">// deprecated</span>
+        <span class="c1">// どうしたら良いですか?</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">revokePassometer</span><span class="o">();</span>
+        <span class="kd">super</span><span class="o">.</span><span class="na">onDestroy</span><span class="o">();</span>
+    <span class="o">}</span>
+
+    <span class="c1">// Override DeviceManager Interface</span>
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">notify</span><span class="o">(</span><span class="n">DeviceHandler</span> <span class="n">deviceHandler</span><span class="o">,</span> <span class="n">NotifyEvent</span> <span class="n">notifyEvent</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// do nothing</span>
+    <span class="o">}</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">notify</span><span class="o">(</span><span class="n">DeviceHandler</span> <span class="n">deviceHandler</span><span class="o">,</span> <span class="n">HealthcareDataEntity</span> <span class="n">healthcareDataEntity</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// do nothing</span>
+    <span class="o">}</span>
+
+    <span class="nd">@Override</span>
+    <span class="kd">public</span> <span class="kt">void</span> <span class="nf">notify</span><span class="o">(</span><span class="n">DeviceHandler</span> <span class="n">deviceHandler</span><span class="o">,</span> <span class="n">HealthcareDataEntity</span><span class="o">[]</span> <span class="n">healthcareDataEntities</span><span class="o">)</span> <span class="o">{</span>
+        <span class="c1">// do nothing</span>
+    <span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</td></tr></table></div>
+</div>
+<div class="section" id="write-code-to-use-sdk">
+<h2>2.3. Write code to use sdk<a class="headerlink" href="#write-code-to-use-sdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<div class="section" id="modelmanager">
+<h3>2.3.1. ModelManager<a class="headerlink" href="#modelmanager" title="このヘッドラインへのパーマリンク">¶</a></h3>
+<p>SDK 概要 より</p>
+<blockquote>
+<div><p>ユーザの Healthcare data へのアクセスを行うための API クラスです。
+ユーザ作成(createUser) を除き、全てのインターフェースは HEALTHPLAYER Framework へのログインを行う必要があります。
+インターネットへの接続性がない場合には、オフラインモードで動作します。
+(単一の端末でのみ利用している場合はペナルティはありませんが、 他の端末から同一 ID でログインした際、最新のデータを共有できません。 データの登録・更新時間によってはデータの上書きがされる場合があります。)
+ユーザ作成にはインターネットへの接続が必須です</p>
+</div></blockquote>
+<p>HealthPlayerのデバイスを利用するには, 基本的にユーザー登録が必須となります.
+その管理をするのが ModelManager Class です.
+ですので, HealthPlayer classのインスタンスを作るのが必須となります.</p>
+</div>
+</div>
+<div class="section" id="write-code-to-get-data-from-device">
+<h2>2.4. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
+</div>
+</div>
+
+
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <h3><a href="index.html">目次</a></h3>
+  <ul>
+<li><a class="reference internal" href="#">2. Tutorial</a><ul>
+<li><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
+<li><a class="reference internal" href="#sample-code">2.2. Sample code</a></li>
+<li><a class="reference internal" href="#write-code-to-use-sdk">2.3. Write code to use sdk</a><ul>
+<li><a class="reference internal" href="#modelmanager">2.3.1. ModelManager</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#write-code-to-get-data-from-device">2.4. Write code to get data from device</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>前のトピックへ</h4>
+  <p class="topless"><a href="install.html"
+                        title="前の章へ">1. Install</a></p>
+  <h4>次のトピックへ</h4>
+  <p class="topless"><a href="other_links.html"
+                        title="次の章へ">3. その他</a></p>
+  <div role="note" aria-label="source link">
+    <h3>このページ</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/tutorial.rst.txt"
+            rel="nofollow">ソースコードを表示</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3>クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" />
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</div>
+<script type="text/javascript">$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>ナビゲーション</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="総合索引"
+             >索引</a></li>
+        <li class="right" >
+          <a href="other_links.html" title="3. その他"
+             >次へ</a> |</li>
+        <li class="right" >
+          <a href="install.html" title="1. Install"
+             >前へ</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2019, kkiyama117.
+      このドキュメントは <a href="http://sphinx-doc.org/">Sphinx</a> 2.0.1 で生成しました。
+    </div>
+  </body>
+</html>
