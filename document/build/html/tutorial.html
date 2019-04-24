@@ -4,7 +4,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
   <head>
     <meta charset="utf-8" />
-    <title>2. Tutorial &#8212; healthplayer 1.0.0 ドキュメント</title>
+    <title>3. Tutorial with sample &#8212; healthplayer 1.0.0 ドキュメント</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -15,8 +15,8 @@
     <script type="text/javascript" src="_static/translations.js"></script>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="検索" href="search.html" />
-    <link rel="next" title="3. その他" href="other_links.html" />
-    <link rel="prev" title="1. Install" href="install.html" /> 
+    <link rel="next" title="4. その他" href="other_links.html" />
+    <link rel="prev" title="2. Androidでの開発に関連する項目についての諸注意" href="about_using_sdk.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>ナビゲーション</h3>
@@ -25,10 +25,10 @@
           <a href="genindex.html" title="総合索引"
              accesskey="I">索引</a></li>
         <li class="right" >
-          <a href="other_links.html" title="3. その他"
+          <a href="other_links.html" title="4. その他"
              accesskey="N">次へ</a> |</li>
         <li class="right" >
-          <a href="install.html" title="1. Install"
+          <a href="about_using_sdk.html" title="2. Androidでの開発に関連する項目についての諸注意"
              accesskey="P">前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
       </ul>
@@ -39,15 +39,15 @@
         <div class="bodywrapper">
           <div class="body" role="main">
             
-  <div class="section" id="tutorial">
-<h1>2. Tutorial<a class="headerlink" href="#tutorial" title="このヘッドラインへのパーマリンク">¶</a></h1>
+  <div class="section" id="tutorial-with-sample">
+<h1>3. Tutorial with sample<a class="headerlink" href="#tutorial-with-sample" title="このヘッドラインへのパーマリンク">¶</a></h1>
 <div class="section" id="introduction">
-<h2>2.1. Introduction<a class="headerlink" href="#introduction" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>3.1. Introduction<a class="headerlink" href="#introduction" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <p>ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
-Sample Appも参考にして下さい.</p>
+Sample App や <a href="#id1"><span class="problematic" id="id2">:諸項目の簡単な説明:`about_using_sdk`</span></a> も参考にして下さい.</p>
 </div>
 <div class="section" id="sample-code">
-<h2>2.2. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>3.2. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <div class="highlight-java notranslate"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre>  1
   2
   3
@@ -271,24 +271,13 @@ Sample Appも参考にして下さい.</p>
 </td></tr></table></div>
 </div>
 <div class="section" id="write-code-to-use-sdk">
-<h2>2.3. Write code to use sdk<a class="headerlink" href="#write-code-to-use-sdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
-<div class="section" id="modelmanager">
-<h3>2.3.1. ModelManager<a class="headerlink" href="#modelmanager" title="このヘッドラインへのパーマリンク">¶</a></h3>
-<p>SDK 概要 より</p>
-<blockquote>
-<div><p>ユーザの Healthcare data へのアクセスを行うための API クラスです。
-ユーザ作成(createUser) を除き、全てのインターフェースは HEALTHPLAYER Framework へのログインを行う必要があります。
-インターネットへの接続性がない場合には、オフラインモードで動作します。
-(単一の端末でのみ利用している場合はペナルティはありませんが、 他の端末から同一 ID でログインした際、最新のデータを共有できません。 データの登録・更新時間によってはデータの上書きがされる場合があります。)
-ユーザ作成にはインターネットへの接続が必須です</p>
-</div></blockquote>
-<p>HealthPlayerのデバイスを利用するには, 基本的にユーザー登録が必須となります.
-その管理をするのが ModelManager Class です.
-ですので, HealthPlayer classのインスタンスを作るのが必須となります.</p>
-</div>
+<h2>3.3. Write code to use sdk<a class="headerlink" href="#write-code-to-use-sdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<p>` onCreate` 内で初期化の処理を行います.
+1. 使いたいActivityやFragmentの onCreate 内で HealthPlayerサーバーとの通信による初期化を行う
+2.</p>
 </div>
 <div class="section" id="write-code-to-get-data-from-device">
-<h2>2.4. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>3.4. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
 </div>
 </div>
 
@@ -300,24 +289,21 @@ Sample Appも参考にして下さい.</p>
         <div class="sphinxsidebarwrapper">
   <h3><a href="index.html">目次</a></h3>
   <ul>
-<li><a class="reference internal" href="#">2. Tutorial</a><ul>
-<li><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
-<li><a class="reference internal" href="#sample-code">2.2. Sample code</a></li>
-<li><a class="reference internal" href="#write-code-to-use-sdk">2.3. Write code to use sdk</a><ul>
-<li><a class="reference internal" href="#modelmanager">2.3.1. ModelManager</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#write-code-to-get-data-from-device">2.4. Write code to get data from device</a></li>
+<li><a class="reference internal" href="#">3. Tutorial with sample</a><ul>
+<li><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
+<li><a class="reference internal" href="#sample-code">3.2. Sample code</a></li>
+<li><a class="reference internal" href="#write-code-to-use-sdk">3.3. Write code to use sdk</a></li>
+<li><a class="reference internal" href="#write-code-to-get-data-from-device">3.4. Write code to get data from device</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>前のトピックへ</h4>
-  <p class="topless"><a href="install.html"
-                        title="前の章へ">1. Install</a></p>
+  <p class="topless"><a href="about_using_sdk.html"
+                        title="前の章へ">2. Androidでの開発に関連する項目についての諸注意</a></p>
   <h4>次のトピックへ</h4>
   <p class="topless"><a href="other_links.html"
-                        title="次の章へ">3. その他</a></p>
+                        title="次の章へ">4. その他</a></p>
   <div role="note" aria-label="source link">
     <h3>このページ</h3>
     <ul class="this-page-menu">
@@ -346,10 +332,10 @@ Sample Appも参考にして下さい.</p>
           <a href="genindex.html" title="総合索引"
              >索引</a></li>
         <li class="right" >
-          <a href="other_links.html" title="3. その他"
+          <a href="other_links.html" title="4. その他"
              >次へ</a> |</li>
         <li class="right" >
-          <a href="install.html" title="1. Install"
+          <a href="about_using_sdk.html" title="2. Androidでの開発に関連する項目についての諸注意"
              >前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
       </ul>

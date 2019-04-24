@@ -4,7 +4,7 @@
    contain the root `toctree` directive.
 
 ########################################
-Tutorial
+Tutorial with sample
 ########################################
 
 **************************
@@ -12,7 +12,7 @@ Introduction
 **************************
 
 ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
-Sample Appも参考にして下さい.
+Sample App や :諸項目の簡単な説明:`about_using_sdk` も参考にして下さい.
 
 **************************
 Sample code
@@ -24,20 +24,10 @@ Sample code
 **************************
 Write code to use sdk
 **************************
+` onCreate` 内で初期化の処理を行います.
+1. 使いたいActivityやFragmentの onCreate 内で HealthPlayerサーバーとの通信による初期化を行う
+2.
 
-ModelManager
-=============
-SDK 概要 より
-
-  ユーザの Healthcare data へのアクセスを行うための API クラスです。
-  ユーザ作成(createUser) を除き、全てのインターフェースは HEALTHPLAYER Framework へのログインを行う必要があります。
-  インターネットへの接続性がない場合には、オフラインモードで動作します。
-  (単一の端末でのみ利用している場合はペナルティはありませんが、 他の端末から同一 ID でログインした際、最新のデータを共有できません。 データの登録・更新時間によってはデータの上書きがされる場合があります。)
-  ユーザ作成にはインターネットへの接続が必須です
-
-HealthPlayerのデバイスを利用するには, 基本的にユーザー登録が必須となります.
-その管理をするのが ModelManager Class です.
-ですので, HealthPlayer classのインスタンスを作るのが必須となります.
 
 ************************************
 Write code to get data from device
