@@ -8,22 +8,38 @@ Tutorial
 ########################################
 
 **************************
-Write code to use device
+Introduction
 **************************
 
-Introduction
-============
+ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
+Sample Appも参考にして下さい.
 
-* jdk 7 or 8 (only for Oracle JDK)
-* adk
-* Health Player SDK
-  * devicemanager-release.aar
-  * modelmanager-release.aar
+**************************
+Sample code
+**************************
+.. literalinclude:: /_static/samples/MainActivity.java
+   :language: java
+   :linenos:
+
+**************************
+Write code to use sdk
+**************************
 
 ModelManager
 =============
 
+> ユーザの Healthcare data へのアクセスを行うための API クラスです。
+> ユーザ作成(createUser) を除き、全てのインターフェースは HEALTHPLAYER Framework へのログインを行う必要があります。
+> インターネットへの接続性がない場合には、オフラインモードで動作します。
+> (単一の端末でのみ利用している場合はペナルティはありませんが、 他の端末から同一 ID でログインした際、最新のデータを共有できません。 データの登録・更新時間によってはデータの上書きがされる場合があります。)
+> ユーザ作成にはインターネットへの接続が必須です
+
 HealthPlayerのデバイスを利用するには, 基本的にユーザー登録が必須となります.
 その管理をするのが ModelManager Class です.
 ですので, HealthPlayer classのインスタンスを作るのが必須となります.
+
+************************************
+Write code to get data from device
+************************************
+
 

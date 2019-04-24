@@ -17,6 +17,7 @@ Requirement
 * jdk 7 or 8 (only for Oracle JDK)
 * adk
 * Health Player SDK
+
   * devicemanager-release.aar
   * modelmanager-release.aar
 
