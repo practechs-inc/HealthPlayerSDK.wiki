@@ -12,7 +12,7 @@ Introduction
 **************************
 
 ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
-Sample App や :諸項目の簡単な説明:`about_using_sdk` も参考にして下さい.
+Sample App や :doc:`about_using_sdk` も参考にして下さい.
 
 **************************
 Sample code
@@ -25,8 +25,9 @@ Sample code
 Write code to use sdk
 **************************
 ` onCreate` 内で初期化の処理を行います.
+
 1. 使いたいActivityやFragmentの onCreate 内で HealthPlayerサーバーとの通信による初期化を行う
-2.
+2. test
 
 
 ************************************
