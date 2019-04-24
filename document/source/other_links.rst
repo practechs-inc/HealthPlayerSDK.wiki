@@ -4,7 +4,7 @@
    contain the root `toctree` directive.
 
 ########################################
-healthplayer's documentation for android
+その他
 ########################################
 
 *******************

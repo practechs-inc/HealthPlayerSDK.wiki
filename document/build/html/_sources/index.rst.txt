@@ -12,6 +12,8 @@ healthplayer's documentation for android
    :caption: 目次:
    :numbered:
 
+   install
+   tutorial
    other_links
 
 *******************
