@@ -15,23 +15,40 @@ Introduction
 Sample App や :doc:`about_using_sdk` も参考にして下さい.
 
 **************************
-Sample code
+Write code to use sdk
 **************************
+
+使いたいActivityやFragmentの `onCreate` 内で初期化の処理を行います.
+
+1. ModelManager#init
+2. ModelManager#registerLicence
+3. ModelManager#login
+
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
    :linenos:
+   :lines: 43-65, 93
 
-**************************
-Write code to use sdk
-**************************
-` onCreate` 内で初期化の処理を行います.
+初回起動時等にUserProfile(ユーザーの基本情報)を登録するには上記の後に
 
-1. 使いたいActivityやFragmentの onCreate 内で HealthPlayerサーバーとの通信による初期化を行う
-2. test
+4. ModelManager#setProfile(UserProfileEntity)
 
+を行って下さい.
+
+.. literalinclude:: /_static/samples/MainActivity.java
+   :language: java
+   :linenos:
+   :lines: 78-92, 100-109
 
 ************************************
 Write code to get data from device
 ************************************
 
 
+**************************
+Sample code
+**************************
+
+.. literalinclude:: /_static/samples/MainActivity.java
+   :language: java
+   :linenos:

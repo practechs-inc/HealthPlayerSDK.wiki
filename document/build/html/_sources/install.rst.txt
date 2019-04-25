@@ -14,7 +14,7 @@ First step for Use SDK
 Requirement
 ===========
 
-* jdk 7 or 8 (only for Oracle JDK)
+* jdk 7 or 8 (Recommend Oracle JDK)
 * adk
 * Health Player SDK
 
