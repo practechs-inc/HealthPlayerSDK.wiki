@@ -13,8 +13,8 @@ healthplayer's documentation for android
    :numbered:
 
    install
-   about_using_sdk
    tutorial
+   about_using_sdk
    other_links
 
 *******************

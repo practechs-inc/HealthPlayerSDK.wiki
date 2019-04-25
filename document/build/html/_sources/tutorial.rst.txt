@@ -27,7 +27,7 @@ Write code to use sdk
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
    :linenos:
-   :lines: 43-65, 93
+   :lines: 37, 38, 54-59, 62-70, 89
 
 初回起動時等にUserProfile(ユーザーの基本情報)を登録するには上記の後に
 
@@ -38,12 +38,14 @@ Write code to use sdk
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
    :linenos:
-   :lines: 78-92, 94, 100-109
+   :lines: 72-83, 90, 96-105
+
 
 ************************************
 Write code to get data from device
 ************************************
-DeviceObserver に対しいわゆるイベントドリブン方式でデータが送信されます.
+デバイスからのデータは直接デバイスにアクセスするのではなく、アプリ内のSQLiteにアクセスする事で取得します.
+具体的な仕組みは :doc:`about_using_sdk` にもありますのでそちらもご参考にして下さい.
 以下にBluetoothでの例を示します.
 NFCでの通信も基本的に同じような処理ですが、関数名が異なっている等、若干の差異がありますので
 `こちらのリファレンス <../../../hp-docs-master/sdk-summary.html#sdk_api_device_combination>`_ を参照してください.
@@ -54,13 +56,16 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
-   :lines: 66,67
+   :lines: 60, 61
 
-3. DeviceManager#invokeBluetooth で デバイスとAndroid端末を接続する.
+3. DeviceManager#invokeBluetooth で Android端末を受信待機の状態にする.
 
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
-   :lines: 136,138
+   :lines: 130, 132
+
+4. デバイスでデータを測定すると、その時に(Androidの端末との通信が成功した場合)、SDKを通じてAndroid端末内のアプリのSQLiteに保存される.
+5. `DeviceManager#acquireHealthcareData` で該当端末のデータを取得する.
 
 **************************
 Sample code

@@ -4,7 +4,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ja">
   <head>
     <meta charset="utf-8" />
-    <title>3. Tutorial with sample &#8212; healthplayer 1.0.0 ドキュメント</title>
+    <title>2. Tutorial with sample &#8212; healthplayer 1.0.0 ドキュメント</title>
     <link rel="stylesheet" href="_static/nature.css" type="text/css" />
     <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
     <script type="text/javascript" id="documentation_options" data-url_root="./" src="_static/documentation_options.js"></script>
@@ -15,8 +15,8 @@
     <script type="text/javascript" src="_static/translations.js"></script>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="検索" href="search.html" />
-    <link rel="next" title="4. その他" href="other_links.html" />
-    <link rel="prev" title="2. Androidでの開発に関連する項目についての諸注意" href="about_using_sdk.html" /> 
+    <link rel="next" title="3. Androidでの開発に関連する項目についての諸注意" href="about_using_sdk.html" />
+    <link rel="prev" title="1. Install" href="install.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
       <h3>ナビゲーション</h3>
@@ -25,10 +25,10 @@
           <a href="genindex.html" title="総合索引"
              accesskey="I">索引</a></li>
         <li class="right" >
-          <a href="other_links.html" title="4. その他"
+          <a href="about_using_sdk.html" title="3. Androidでの開発に関連する項目についての諸注意"
              accesskey="N">次へ</a> |</li>
         <li class="right" >
-          <a href="about_using_sdk.html" title="2. Androidでの開発に関連する項目についての諸注意"
+          <a href="install.html" title="1. Install"
              accesskey="P">前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
       </ul>
@@ -40,14 +40,14 @@
           <div class="body" role="main">
             
   <div class="section" id="tutorial-with-sample">
-<h1>3. Tutorial with sample<a class="headerlink" href="#tutorial-with-sample" title="このヘッドラインへのパーマリンク">¶</a></h1>
+<h1>2. Tutorial with sample<a class="headerlink" href="#tutorial-with-sample" title="このヘッドラインへのパーマリンク">¶</a></h1>
 <div class="section" id="introduction">
-<h2>3.1. Introduction<a class="headerlink" href="#introduction" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>2.1. Introduction<a class="headerlink" href="#introduction" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <p>ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
 Sample App や <a class="reference internal" href="about_using_sdk.html"><span class="doc">Androidでの開発に関連する項目についての諸注意</span></a> も参考にして下さい.</p>
 </div>
 <div class="section" id="write-code-to-use-sdk">
-<h2>3.2. Write code to use sdk<a class="headerlink" href="#write-code-to-use-sdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>2.2. Write code to use sdk<a class="headerlink" href="#write-code-to-use-sdk" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <p>使いたいActivityやFragmentの <cite>onCreate</cite> 内で初期化の処理を行います.</p>
 <ol class="arabic simple">
 <li><p>ModelManager#init</p></li>
@@ -71,34 +71,22 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
 15
 16
 17
-18
-19
-20
-21
-22
-23
-24</pre></div></td><td class="code"><div class="highlight"><pre><span></span>    <span class="nd">@Override</span>
+18</pre></div></td><td class="code"><div class="highlight"><pre><span></span>    <span class="nd">@Override</span>
     <span class="kd">protected</span> <span class="kt">void</span> <span class="nf">onCreate</span><span class="o">(</span><span class="n">Bundle</span> <span class="n">savedInstanceState</span><span class="o">)</span> <span class="o">{</span>
-        <span class="c1">// prepare variables</span>
-        <span class="n">UserProfileEntity</span> <span class="n">profile</span><span class="o">;</span>
-
-        <span class="c1">// normal initialize app</span>
-        <span class="kd">super</span><span class="o">.</span><span class="na">onCreate</span><span class="o">(</span><span class="n">savedInstanceState</span><span class="o">);</span>
-        <span class="n">setContentView</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">layout</span><span class="o">.</span><span class="na">activity_main</span><span class="o">);</span>
-        <span class="n">healthcareDataEntities</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ArrayList</span><span class="o">&lt;&gt;();</span>
-        <span class="n">attachedDeviceNames</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ArrayList</span><span class="o">&lt;&gt;();</span>
-        <span class="n">findViewById</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">id</span><span class="o">.</span><span class="na">button</span><span class="o">).</span><span class="na">setOnClickListener</span><span class="o">(</span>
-                <span class="k">this</span><span class="o">::</span><span class="n">getDataFromServer</span>
-        <span class="o">);</span>
-        <span class="n">mainTextView</span> <span class="o">=</span> <span class="n">findViewById</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">id</span><span class="o">.</span><span class="na">mainTextView</span><span class="o">);</span>
-
-        <span class="c1">// initialize SDK</span>
-        <span class="n">mainTextView</span><span class="o">.</span><span class="na">setText</span><span class="o">(</span><span class="n">getString</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">string</span><span class="o">.</span><span class="na">initializing</span><span class="o">));</span>
         <span class="c1">// ModelManager init</span>
         <span class="n">mm</span><span class="o">.</span><span class="na">init</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
         <span class="c1">// Register License Code to use SDK</span>
         <span class="k">if</span> <span class="o">(!</span><span class="n">mm</span><span class="o">.</span><span class="na">registerLicense</span><span class="o">(</span><span class="n">LICENSE</span><span class="o">))</span> <span class="o">{</span>
             <span class="n">LogUtil</span><span class="o">.</span><span class="na">d</span><span class="o">(</span><span class="s">&quot;BaseSetting&quot;</span><span class="o">,</span> <span class="s">&quot;[onClick] Failed to register License.&quot;</span><span class="o">);</span>
+        <span class="o">}</span>
+        <span class="c1">// Try Login to use HealthPlayer with server</span>
+        <span class="k">try</span> <span class="o">{</span>
+            <span class="k">if</span> <span class="o">(!</span><span class="n">mm</span><span class="o">.</span><span class="na">login</span><span class="o">(</span><span class="n">TESTUSERID</span><span class="o">,</span> <span class="n">TESTUSERPASS</span><span class="o">))</span> <span class="o">{</span>
+                <span class="n">mm</span><span class="o">.</span><span class="na">createUserAnonymous</span><span class="o">(</span><span class="n">TESTUSERID</span><span class="o">,</span> <span class="n">TESTUSERPASS</span><span class="o">);</span>
+            <span class="o">}</span>
+        <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="n">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
+            <span class="n">LogUtil</span><span class="o">.</span><span class="na">d</span><span class="o">(</span><span class="s">&quot;BaseSetting&quot;</span><span class="o">,</span> <span class="s">&quot;[onClick] Failed to Login.&quot;</span><span class="o">);</span>
+            <span class="n">e</span><span class="o">.</span><span class="na">printStackTrace</span><span class="o">();</span>
         <span class="o">}</span>
     <span class="o">}</span>
 </pre></div>
@@ -130,10 +118,7 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
 20
 21
 22
-23
-24
-25
-26</pre></div></td><td class="code"><div class="highlight"><pre><span></span>        <span class="c1">// UserのProfileをサーバーに登録する</span>
+23</pre></div></td><td class="code"><div class="highlight"><pre><span></span>        <span class="c1">// UserのProfileをサーバーに登録する</span>
         <span class="k">try</span> <span class="o">{</span>
             <span class="c1">// get profiles</span>
             <span class="n">List</span><span class="o">&lt;</span><span class="n">UserProfileEntity</span><span class="o">&gt;</span> <span class="n">profiles</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ArrayList</span><span class="o">&lt;&gt;();</span>
@@ -145,9 +130,6 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
         <span class="o">}</span> <span class="k">catch</span> <span class="o">(</span><span class="n">Exception</span> <span class="n">e</span><span class="o">)</span> <span class="o">{</span>
             <span class="n">e</span><span class="o">.</span><span class="na">printStackTrace</span><span class="o">();</span>
         <span class="o">}</span>
-        <span class="c1">// デバイスからのEventの通知先(Activity等)を設定します</span>
-        <span class="n">dm</span><span class="o">.</span><span class="na">attachDeviceObserver</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
-        <span class="n">mainTextView</span><span class="o">.</span><span class="na">setText</span><span class="o">(</span><span class="n">getString</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">string</span><span class="o">.</span><span class="na">completeinit</span><span class="o">));</span>
 
     <span class="kd">private</span> <span class="n">UserProfileEntity</span> <span class="nf">createTestProfile</span><span class="o">()</span> <span class="o">{</span>
         <span class="c1">// Create user entity</span>
@@ -163,8 +145,9 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
 </td></tr></table></div>
 </div>
 <div class="section" id="write-code-to-get-data-from-device">
-<h2>3.3. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
-<p>DeviceObserver に対しいわゆるイベントドリブン方式でデータが送信されます.
+<h2>2.3. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<p>デバイスからのデータは直接デバイスにアクセスするのではなく、アプリ内のSQLiteにアクセスする事で取得します.
+具体的な仕組みは <a class="reference internal" href="about_using_sdk.html"><span class="doc">Androidでの開発に関連する項目についての諸注意</span></a> にもありますのでそちらもご参考にして下さい.
 以下にBluetoothでの例を示します.
 NFCでの通信も基本的に同じような処理ですが、関数名が異なっている等、若干の差異がありますので
 <a class="reference external" href="../../../hp-docs-master/sdk-summary.html#sdk_api_device_combination">こちらのリファレンス</a> を参照してください.
@@ -178,15 +161,19 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 </pre></div>
 </div>
 <ol class="arabic simple" start="3">
-<li><p>DeviceManager#invokeBluetooth で デバイスとAndroid端末を接続する.</p></li>
+<li><p>DeviceManager#invokeBluetooth で Android端末を受信待機の状態にする.</p></li>
 </ol>
 <div class="highlight-java notranslate"><div class="highlight"><pre><span></span>        <span class="n">String</span> <span class="n">deviceName</span> <span class="o">=</span> <span class="s">&quot;UA-851PBT-C&quot;</span><span class="o">;</span>
         <span class="n">dm</span><span class="o">.</span><span class="na">invokeBluetooth</span><span class="o">(</span><span class="n">deviceName</span><span class="o">);</span>
 </pre></div>
 </div>
+<ol class="arabic simple" start="4">
+<li><p>デバイスでデータを測定すると、その時に(Androidの端末との通信が成功した場合)、SDKを通じてAndroid端末内のアプリのSQLiteに保存される.</p></li>
+<li><p><cite>DeviceManager#acquireHealthcareData</cite> で該当端末のデータを取得する.</p></li>
+</ol>
 </div>
 <div class="section" id="sample-code">
-<h2>3.4. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<h2>2.4. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <div class="highlight-java notranslate"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre>  1
   2
   3
@@ -362,25 +349,13 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 173
 174
 175
-176
-177
-178
-179
-180
-181
-182</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="kn">package</span> <span class="nn">net.healthplayer.sampleforsdk</span><span class="o">;</span>
+176</pre></div></td><td class="code"><div class="highlight"><pre><span></span><span class="kn">package</span> <span class="nn">com.practechs.healthplayer.dev03</span><span class="o">;</span>
 
 <span class="kn">import</span> <span class="nn">android.os.Bundle</span><span class="o">;</span>
 <span class="kn">import</span> <span class="nn">android.support.v7.app.AppCompatActivity</span><span class="o">;</span>
 <span class="kn">import</span> <span class="nn">android.view.View</span><span class="o">;</span>
 <span class="kn">import</span> <span class="nn">android.widget.TextView</span><span class="o">;</span>
-
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.DeviceHandler</span><span class="o">;</span>
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.DeviceObserver</span><span class="o">;</span>
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.HealthPlayerDeviceManager</span><span class="o">;</span>
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.HealthPlayerModelManager</span><span class="o">;</span>
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.HealthcareDataEntity</span><span class="o">;</span>
-<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.UserProfileEntity</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">net.healthplayer.sdk.*</span><span class="o">;</span>
 <span class="kn">import</span> <span class="nn">net.healthplayer.sdk.util.LogUtil</span><span class="o">;</span>
 
 <span class="kn">import</span> <span class="nn">java.util.ArrayList</span><span class="o">;</span>
@@ -399,7 +374,7 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
     <span class="c1">// このActivityに接続しているデバイスの名前一覧</span>
     <span class="kd">private</span> <span class="n">ArrayList</span><span class="o">&lt;</span><span class="n">String</span><span class="o">&gt;</span> <span class="n">attachedDeviceNames</span><span class="o">;</span>
 
-    <span class="kd">final</span> <span class="n">String</span> <span class="n">LICENSE</span> <span class="o">=</span> <span class="s">&quot;U2FsdGVkX1+HerQxIOhuKJpZJ9oSlQF/VFiqQghMsROLXKhCuP1sGXUcdoA2tpYUWH84XxqClDQd/wRGX4BHm29VpTLlHoeJUncHFUzDf9g8Ncy1Ur142Ve7kMP3N/scUI9hia4qOrVUG3Az82kvdFeTRaElyyegvbOtBCJyZ/R1ZiJfYKFZXvMNv9NUIul4oM8qwC/WUzDTX0sO+E+bzwg3k34ZNHa/nl1mlSj5nzRoVYQkt237IPbStQ1Vc07YfT5OwsbmoDNqjr2abE7cdLzA1XFcvWMDL8y558AF+rV0giz5wKMBfhCsY0eNC6DsLm4R339vWSHv4fzETC7Fpg==&quot;</span><span class="o">;</span>
+    <span class="kd">final</span> <span class="n">String</span> <span class="n">LICENSE</span> <span class="o">=</span> <span class="s">&quot;U2FsdGVkX1+2qQou9nYB2SlxOQeYhg/A9mQYhHzNt8FEwFM6Op9WqoIFs1BzBDCjerfjYOLN/tqyHvM6m8QpJGx+rTkFjjixttERcEQsDpY605C3ympbPLQ+2ZJIWqFTm808Fp2dRCbu77voxCdpYMVqJPgXIrIhSBtVGTnHU1AS6odqi3ihT80THKxP9eL22LGSfBizeqBa7gdJn020pMOMSEU86Wm4tq0cFO9PKqYhhwZVzYKb0bnGvIULVr4Saxe5Vg6f9KcNYLzv7LwH1+EHu2o8HZezbkTCSzl9BH9EBO/90chaZfAr/YEgzly2gPFHGsAokNK07ngs3ZlIKBhxGOS0q7rObchg8VSJ9Xc=&quot;</span><span class="o">;</span>
     <span class="kd">final</span> <span class="n">String</span> <span class="n">TESTUSERID</span> <span class="o">=</span> <span class="s">&quot;abcdefghijk&quot;</span><span class="o">;</span>
     <span class="kd">final</span> <span class="n">String</span> <span class="n">TESTUSERPASS</span> <span class="o">=</span> <span class="s">&quot;abcdefghijk&quot;</span><span class="o">;</span>
 
@@ -459,6 +434,8 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
         <span class="o">}</span>
         <span class="c1">// デバイスからのEventの通知先(Activity等)を設定します</span>
         <span class="n">dm</span><span class="o">.</span><span class="na">attachDeviceObserver</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
+        <span class="c1">// アプリのDBのデータをAPIサーバーと同期します</span>
+        <span class="n">mm</span><span class="o">.</span><span class="na">synchronize</span><span class="o">();</span>
         <span class="n">mainTextView</span><span class="o">.</span><span class="na">setText</span><span class="o">(</span><span class="n">getString</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">string</span><span class="o">.</span><span class="na">completeinit</span><span class="o">));</span>
     <span class="o">}</span>
 
@@ -485,8 +462,6 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 <span class="cm">     */</span>
     <span class="kd">private</span> <span class="kt">void</span> <span class="nf">getDataFromServer</span><span class="o">(</span><span class="n">View</span> <span class="n">v</span><span class="o">)</span> <span class="o">{</span>
         <span class="k">this</span><span class="o">.</span><span class="na">connectHeartRateDevice</span><span class="o">();</span>
-        <span class="c1">// データを更新します</span>
-        <span class="n">mm</span><span class="o">.</span><span class="na">synchronize</span><span class="o">();</span>
 
         <span class="c1">// ある期間の血圧データをサーバーから取得してみます.</span>
         <span class="n">Calendar</span> <span class="n">start</span> <span class="o">=</span> <span class="n">Calendar</span><span class="o">.</span><span class="na">getInstance</span><span class="o">();</span>
@@ -502,7 +477,7 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 <span class="cm">     * 心拍計を接続します</span>
 <span class="cm">     */</span>
     <span class="kd">private</span> <span class="kt">void</span> <span class="nf">connectHeartRateDevice</span><span class="o">()</span> <span class="o">{</span>
-        <span class="c1">// Bluetooth で接続します</span>
+        <span class="c1">// Bluetooth で接続待機します</span>
         <span class="n">String</span> <span class="n">deviceName</span> <span class="o">=</span> <span class="s">&quot;UA-851PBT-C&quot;</span><span class="o">;</span>
         <span class="n">attachedDeviceNames</span><span class="o">.</span><span class="na">add</span><span class="o">(</span><span class="n">deviceName</span><span class="o">);</span>
         <span class="n">dm</span><span class="o">.</span><span class="na">invokeBluetooth</span><span class="o">(</span><span class="n">deviceName</span><span class="o">);</span>
@@ -531,7 +506,7 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 <span class="cm">     */</span>
     <span class="nd">@Override</span>
     <span class="kd">public</span> <span class="kt">void</span> <span class="nf">notify</span><span class="o">(</span><span class="n">DeviceHandler</span> <span class="n">deviceHandler</span><span class="o">,</span> <span class="n">HealthcareDataEntity</span> <span class="n">healthcareDataEntity</span><span class="o">)</span> <span class="o">{</span>
-        <span class="n">mm</span><span class="o">.</span><span class="na">storeHealthcareData</span><span class="o">(</span><span class="n">healthcareDataEntity</span><span class="o">);</span>
+<span class="c1">//        mm.storeHealthcareData(healthcareDataEntity);</span>
     <span class="o">}</span>
 
 
@@ -545,9 +520,9 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
 <span class="cm">     */</span>
     <span class="nd">@Override</span>
     <span class="kd">public</span> <span class="kt">void</span> <span class="nf">notify</span><span class="o">(</span><span class="kd">final</span> <span class="n">DeviceHandler</span> <span class="n">deviceHandler</span><span class="o">,</span> <span class="n">HealthcareDataEntity</span><span class="o">[]</span> <span class="n">healthcareDataEntities</span><span class="o">)</span> <span class="o">{</span>
-        <span class="k">for</span> <span class="o">(</span><span class="n">HealthcareDataEntity</span> <span class="n">healthcareDataEntity</span> <span class="o">:</span> <span class="n">healthcareDataEntities</span><span class="o">)</span> <span class="o">{</span>
-            <span class="k">this</span><span class="o">.</span><span class="na">notify</span><span class="o">(</span><span class="n">deviceHandler</span><span class="o">,</span> <span class="n">healthcareDataEntity</span><span class="o">);</span>
-        <span class="o">}</span>
+<span class="c1">//        for (HealthcareDataEntity healthcareDataEntity : healthcareDataEntities) {</span>
+<span class="c1">//            this.notify(deviceHandler, healthcareDataEntity);</span>
+<span class="c1">//        }</span>
     <span class="o">}</span>
 <span class="o">}</span>
 </pre></div>
@@ -563,21 +538,21 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
         <div class="sphinxsidebarwrapper">
   <h3><a href="index.html">目次</a></h3>
   <ul>
-<li><a class="reference internal" href="#">3. Tutorial with sample</a><ul>
-<li><a class="reference internal" href="#introduction">3.1. Introduction</a></li>
-<li><a class="reference internal" href="#write-code-to-use-sdk">3.2. Write code to use sdk</a></li>
-<li><a class="reference internal" href="#write-code-to-get-data-from-device">3.3. Write code to get data from device</a></li>
-<li><a class="reference internal" href="#sample-code">3.4. Sample code</a></li>
+<li><a class="reference internal" href="#">2. Tutorial with sample</a><ul>
+<li><a class="reference internal" href="#introduction">2.1. Introduction</a></li>
+<li><a class="reference internal" href="#write-code-to-use-sdk">2.2. Write code to use sdk</a></li>
+<li><a class="reference internal" href="#write-code-to-get-data-from-device">2.3. Write code to get data from device</a></li>
+<li><a class="reference internal" href="#sample-code">2.4. Sample code</a></li>
 </ul>
 </li>
 </ul>
 
   <h4>前のトピックへ</h4>
-  <p class="topless"><a href="about_using_sdk.html"
-                        title="前の章へ">2. Androidでの開発に関連する項目についての諸注意</a></p>
+  <p class="topless"><a href="install.html"
+                        title="前の章へ">1. Install</a></p>
   <h4>次のトピックへ</h4>
-  <p class="topless"><a href="other_links.html"
-                        title="次の章へ">4. その他</a></p>
+  <p class="topless"><a href="about_using_sdk.html"
+                        title="次の章へ">3. Androidでの開発に関連する項目についての諸注意</a></p>
   <div role="note" aria-label="source link">
     <h3>このページ</h3>
     <ul class="this-page-menu">
@@ -606,10 +581,10 @@ Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペア�
           <a href="genindex.html" title="総合索引"
              >索引</a></li>
         <li class="right" >
-          <a href="other_links.html" title="4. その他"
+          <a href="about_using_sdk.html" title="3. Androidでの開発に関連する項目についての諸注意"
              >次へ</a> |</li>
         <li class="right" >
-          <a href="about_using_sdk.html" title="2. Androidでの開発に関連する項目についての諸注意"
+          <a href="install.html" title="1. Install"
              >前へ</a> |</li>
         <li class="nav-item nav-item-0"><a href="index.html">healthplayer 1.0.0 ドキュメント</a> &#187;</li> 
       </ul>
