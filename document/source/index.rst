@@ -21,7 +21,7 @@ healthplayer's documentation for android
 First
 *******************
 
-| こちらは, 京都イノベーション において開発したHealthPlayerSDKのDocumentです.
+| こちらは, HealthPlayerSDK for AndroidのDocumentです.
 | SDK内部に入っていたファイルから生成可能だったDocumentのうち、Android開発に関係ありそうなものは出来るだけ生成し、以下にまとめたので, `そちら <../../../hp-docs-master/index.html>`_ も参考にして下さい.
 
 *******************
