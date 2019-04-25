@@ -38,12 +38,29 @@ Write code to use sdk
 .. literalinclude:: /_static/samples/MainActivity.java
    :language: java
    :linenos:
-   :lines: 78-92, 100-109
+   :lines: 78-92, 94, 100-109
 
 ************************************
 Write code to get data from device
 ************************************
+DeviceObserver に対しいわゆるイベントドリブン方式でデータが送信されます.
+以下にBluetoothでの例を示します.
+NFCでの通信も基本的に同じような処理ですが、関数名が異なっている等、若干の差異がありますので
+`こちらのリファレンス <../../../hp-docs-master/sdk-summary.html#sdk_api_device_combination>`_ を参照してください.
+Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペアリングして利用します.
 
+1. 上記ModelManagerでの初期化を行う.
+2. DeviceManager#init を onCreate等で行う.
+
+.. literalinclude:: /_static/samples/MainActivity.java
+   :language: java
+   :lines: 66,67
+
+3. DeviceManager#invokeBluetooth で デバイスとAndroid端末を接続する.
+
+.. literalinclude:: /_static/samples/MainActivity.java
+   :language: java
+   :lines: 136,138
 
 **************************
 Sample code

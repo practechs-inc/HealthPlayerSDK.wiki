@@ -132,7 +132,8 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
 22
 23
 24
-25</pre></div></td><td class="code"><div class="highlight"><pre><span></span>        <span class="c1">// UserのProfileをサーバーに登録する</span>
+25
+26</pre></div></td><td class="code"><div class="highlight"><pre><span></span>        <span class="c1">// UserのProfileをサーバーに登録する</span>
         <span class="k">try</span> <span class="o">{</span>
             <span class="c1">// get profiles</span>
             <span class="n">List</span><span class="o">&lt;</span><span class="n">UserProfileEntity</span><span class="o">&gt;</span> <span class="n">profiles</span> <span class="o">=</span> <span class="k">new</span> <span class="n">ArrayList</span><span class="o">&lt;&gt;();</span>
@@ -147,6 +148,7 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
         <span class="c1">// デバイスからのEventの通知先(Activity等)を設定します</span>
         <span class="n">dm</span><span class="o">.</span><span class="na">attachDeviceObserver</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
         <span class="n">mainTextView</span><span class="o">.</span><span class="na">setText</span><span class="o">(</span><span class="n">getString</span><span class="o">(</span><span class="n">R</span><span class="o">.</span><span class="na">string</span><span class="o">.</span><span class="na">completeinit</span><span class="o">));</span>
+
     <span class="kd">private</span> <span class="n">UserProfileEntity</span> <span class="nf">createTestProfile</span><span class="o">()</span> <span class="o">{</span>
         <span class="c1">// Create user entity</span>
         <span class="n">Calendar</span> <span class="n">birth</span> <span class="o">=</span> <span class="n">Calendar</span><span class="o">.</span><span class="na">getInstance</span><span class="o">();</span>
@@ -162,6 +164,26 @@ Sample App や <a class="reference internal" href="about_using_sdk.html"><span c
 </div>
 <div class="section" id="write-code-to-get-data-from-device">
 <h2>3.3. Write code to get data from device<a class="headerlink" href="#write-code-to-get-data-from-device" title="このヘッドラインへのパーマリンク">¶</a></h2>
+<p>DeviceObserver に対しいわゆるイベントドリブン方式でデータが送信されます.
+以下にBluetoothでの例を示します.
+NFCでの通信も基本的に同じような処理ですが、関数名が異なっている等、若干の差異がありますので
+<a class="reference external" href="../../../hp-docs-master/sdk-summary.html#sdk_api_device_combination">こちらのリファレンス</a> を参照してください.
+Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペアリングして利用します.</p>
+<ol class="arabic simple">
+<li><p>上記ModelManagerでの初期化を行う.</p></li>
+<li><p>DeviceManager#init を onCreate等で行う.</p></li>
+</ol>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span>        <span class="c1">// DeviceManager init after ModelManager init</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">init</span><span class="o">(</span><span class="k">this</span><span class="o">);</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>DeviceManager#invokeBluetooth で デバイスとAndroid端末を接続する.</p></li>
+</ol>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span>        <span class="n">String</span> <span class="n">deviceName</span> <span class="o">=</span> <span class="s">&quot;UA-851PBT-C&quot;</span><span class="o">;</span>
+        <span class="n">dm</span><span class="o">.</span><span class="na">invokeBluetooth</span><span class="o">(</span><span class="n">deviceName</span><span class="o">);</span>
+</pre></div>
+</div>
 </div>
 <div class="section" id="sample-code">
 <h2>3.4. Sample code<a class="headerlink" href="#sample-code" title="このヘッドラインへのパーマリンク">¶</a></h2>
