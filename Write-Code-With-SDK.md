@@ -1,4 +1,4 @@
-# Tutorial with sample
+# SDKを利用したアプリの作成
 
 ## Introduction
 
