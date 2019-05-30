@@ -1,4 +1,4 @@
-# Install
+# SDKの導入
 ## First step for Use SDK
 ### Requirement
 
