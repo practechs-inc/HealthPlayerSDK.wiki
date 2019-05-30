@@ -41,10 +41,12 @@ SDK 概要 より
 以下にBluetoothでの例を示します.
 Bluetoothで通信をする場合, 対象デバイスをAndroid端末とペアリングして利用します.
 
+![How to get data](https://github.com/practechs-inc/HealthPlayerSDK/blob/master/docs/statics/sdk_sequence2.png)
+
 1. 上記ModelManagerでの初期化を行う.
 2. DeviceManager#init を onCreate等で行う.
 
 3. DeviceManager#invokeBluetooth で Android端末を受信待機の状態にする.
 
-4. デバイスでデータを測定すると、その時に(Androidの端末との通信が成功した場合)、SDKを通じてAndroid端末内のアプリのSQLiteに保存される.
+4. デバイスでデータを測定すると、その時に(Androidの端末との通信が成功した場合)、SDKを通じてAndroid端末内のアプリのSQLiteに保存される(要確認).
 5. `DeviceManager#acquireHealthcareData` で該当端末のデータを取得する.
