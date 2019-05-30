@@ -64,7 +64,32 @@ SDKの `devicemanager-release.aar` と `modelmanager-release.aar` を 利用し�
     ```
     を上記ModelManagerの設定に続いて記入します。
     このように、利用する機能によって以下の設定をそれぞれ必要に応じて追加して下さい。
-    
+
+    |機能|設定対象カテゴリ| 設定対象項目 |
+    |:--:|:-----------:|:------------|
+
+歩数及び活動量の計測	receiver	net.healthplayer.sdk.BootReceiver
+歩数及び活動量の計測	+ intent filter	+ android.intent.action.BOOT_COMPLETED
+歩数及び活動量の計測	receiver	net.healthplayer.sdk.UpdateReceiver
+歩数及び活動量の計測	+ intent filter	+ android.intent.action.MY_PACKAGE_REPLACED
+歩数及び活動量の計測	service	net.healthplayer.sdk.acceleration.AccelerationSensor
+歩数及び活動量の計測	service	net.healthplayer.sdk.acceleration.KitkatStepCounterService
+歩数及び活動量の計測	receiver	net.healthplayer.sdk.acceleration.KitkatStepCounterAlarmReceiver
+歩数及び活動量の計測	permission	android.permission.WAKE_LOCK
+歩数及び活動量の計測	permission	android.permission.GET_TASKS
+位置情報の利用	receiver	net.healthplayer.sdk.BootReceiver
+位置情報の利用	+ intent filter	+ android.intent.action.BOOT_COMPLETED
+位置情報の利用	receiver	net.healthplayer.sdk.UpdateReceiver
+位置情報の利用	+ intent filter	+ android.intent.action.MY_PACKAGE_REPLACED
+位置情報の利用	service	net.healthplayer.sdk.gps.GPS
+位置情報の利用	permission	android.permission.ACCESS_FINE_LOCATION
+位置情報の利用	permission	android.permission.ACCESS_COARSE_LOCATION
+ヘルスケアデバイスからのデータ取得	service	com.felicanetworks.mfc.Felica
+ヘルスケアデバイスからのデータ取得	service	com.felicanetworks.mfc.FSC
+ヘルスケアデバイスからのデータ取得	permission	android.permission.NFC
+ヘルスケアデバイスからのデータ取得	permission	com.felicanetworks.mfc.permission.MFC_ACCESS
+ヘルスケアデバイスからのデータ取得	permission	android.permission.BLUETOOTH
+ヘルスケアデバイスからのデータ取得	permission	android.permission.BLUETOOTH_ADMIN
 
 以上で導入は完了です.
 
