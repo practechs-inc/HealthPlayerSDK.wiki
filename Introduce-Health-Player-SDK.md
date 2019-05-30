@@ -14,7 +14,6 @@
 HealthPlayerのSDKを利用する場合、HealthPlayer専用のWeb API サーバーとの通信が必須となっています。
 基本的にはPractechs Inc のサーバーと通信を行うはずですので、Practechsの方に取得したい旨を伝えて下さい。
 サーバーへのアクセスを認証するための文字列と利用するためのパッケージ名を確認することが出来ます。
-![SDK_Intro_1](file:///home/kiyama/programs/innovation/practechs/hp-docs-old/hp-docs-master/hp-structure.png)
 
 ### 使い方
 1. `Android studio` や `Intelli J` で新規のAndroidのプロジェクトを作ります。
@@ -95,3 +94,5 @@ SDKの `devicemanager-release.aar` と `modelmanager-release.aar` を 利用し�
 
 また、Androidの端末の `設定` から必要に応じてBluetoothで対応デバイスとペアリングを行って下さい。
 こちらに関しては各デバイスの取扱説明書及びデバイスの開発メーカーの説明を参考にして下さい。
+Android端末のBluetoothの設定の操作については、各端末毎に差異がありますので、各自の端末の説明書やHP等をご確認下さい。
+基本的には、 `設定` アプリ内の通信関連の設定ないし接続済みの端末の設定のところにあることが多いです。
