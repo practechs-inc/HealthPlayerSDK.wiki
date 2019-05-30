@@ -1,20 +1,10 @@
-.. healthplayer documentation master file, created by
-   sphinx-quickstart on Mon Apr 22 09:51:46 2019.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+# Tutorial with sample
 
-########################################
-Tutorial with sample
-########################################
+## Introduction
 
-**************************
-Introduction
-**************************
+ここでは, 実際にAndroid のアプリケーションでデバイスからデータを取得するために必要なコードについて順に説明します。
+実際のアプリのコードを確認して下さい。
 
-ここでは, 実際にAndroid App でデバイスからデータを取得するために必要なコードについて順に説明します.
-Sample App や :doc:`about_using_sdk` も参考にして下さい.
-
-**************************
 Write code to use sdk
 **************************
 
