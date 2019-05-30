@@ -45,10 +45,15 @@
   - Androidの設定から直接ペアリングする
   のいずれかでペアリングを行って下さい。
   アプリからペアリングした場合はエディタのLogCat及びデバッグの画面の方に `Pairing Complete` の表示が出ます。
+
+![Pairing (LogCat)](https://github.com/practechs-inc/HealthPlayerSDK/blob/master/docs/statics/Screenshot%20from%202019-05-30%2016-09-05.png)
+
   ここで `Pairing Failed` と言った表示が出る場合は、既に端末がペアリング済み、もしくは何かしらのエラーで新規にペアリングが出来ない状態です。
 ### データ取得
   上記ペアリングの実行後(もしくは既にペアリング済みの場合)、アプリの`Invoke` ボタンを押してからデバイスで測定をすることで、そのデータを取得する事が出来ます。
   具体的には、Invokeしてから、デバイスの左右のキーで上記ペアリング時に選択したUserを選び、その後Userのプロフィールを変更ないし確認してから(変更なければデバイスの□ボタンを押すことで次の画面へ進めます)、デバイスで測定を行って下さい。(詳しくはデバイスの説明書をご確認下さい)
   その後、正常に測定が終わってから数秒後、デバイスで測定したデータ及び端末での測定時の時刻 がデバッグの画面に表示されます。
+
+![Success Get Data](https://github.com/practechs-inc/HealthPlayerSDK/blob/master/docs/statics/Screenshot%20from%202019-05-30%2017-48-30.png)
 
 以上がこのサンプルアプリの利用法になります。
