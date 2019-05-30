@@ -14,6 +14,7 @@
 HealthPlayerのSDKを利用する場合、HealthPlayer専用のWeb API サーバーとの通信が必須となっています。
 基本的にはPractechs Inc のサーバーと通信を行うはずですので、Practechsの方に取得したい旨を伝えて下さい。
 サーバーへのアクセスを認証するための文字列と利用するためのパッケージ名を確認することが出来ます。
+![SDK_Intro_1](file:///home/kiyama/programs/innovation/practechs/hp-docs-old/hp-docs-master/hp-structure.png)
 
 ### 使い方
 1. `Android studio` や `Intelli J` で新規のAndroidのプロジェクトを作ります。
