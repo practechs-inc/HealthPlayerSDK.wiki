@@ -7,12 +7,13 @@
 #### editor
   - Android studio
 #### OS
-  - Mac OS
+  - Mac OS 10.14.4
   - Ubuntu 16.04 LTS 64bit
 ### 動作確認端末
 #### エミュレータ
   - Android version 8.1.0 等(確認中)
 #### 実機
+  - Android 8.1.0 Nexus 5G
   - Android version 8.0.0 SO-01J 等
 
 ## コードの用意
