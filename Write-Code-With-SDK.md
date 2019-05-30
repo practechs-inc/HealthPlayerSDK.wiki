@@ -18,6 +18,9 @@ SDKの関数を利用するには基本的にサーバーとの通信による�
 3. ModelManager#login
 
 ここまでが必須になります。
+
+![How to Login](https://github.com/practechs-inc/HealthPlayerSDK/blob/master/docs/statics/MainActivity_callLogin.png)
+
 初回起動時等にUserProfile(ユーザーの基本情報)を登録するには上記の後に
 
 4. ModelManager#setProfile(UserProfileEntity)
