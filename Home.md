@@ -2,6 +2,8 @@
 
 ## 目次
 以下のことについて説明を記載しております。
+- [[ このSample app の開発環境での実行までの方法 | Install-this-app ]]
+
 - [[ SDKの導入 | Introduce-Health-Player-SDK ]]
   - 新規アプリ作成
   - デバイスとのペアリングについて
