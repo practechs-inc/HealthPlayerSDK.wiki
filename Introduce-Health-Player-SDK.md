@@ -65,7 +65,7 @@ SDKの `devicemanager-release.aar` と `modelmanager-release.aar` を 利用し�
     このように、利用する機能によって以下の設定をそれぞれ必要に応じて追加して下さい。
 
     |機能|設定対象カテゴリ| 設定対象項目 |
-    |:--:|:-----------:|:------------|
+    |:---------------:|:-----------:|:------------|
     | 歩数及び活動量の計測 | receiver| net.healthplayer.sdk.BootReceiver  |
     | 歩数及び活動量の計測 | + intent filter | + android.intent.action.BOOT_COMPLETED |
     | 歩数及び活動量の計測 | receiver	| net.healthplayer.sdk.UpdateReceiver |
